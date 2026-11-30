@@ -192,6 +192,9 @@ const PRICE_CHECKED_23_NOV =
 const PRICE_CHECKED_26_NOV =
   "Approx. UK price, checked 26 Nov 2026. Amazon's live checkout may differ.";
 
+const PRICE_CHECKED_30_NOV =
+  "Approx. UK price, checked 30 Nov 2026. Amazon's live checkout may differ.";
+
 export const catalog: Product[] = [
   {
     slug: "soundcore-q20i",
@@ -262,18 +265,18 @@ export const catalog: Product[] = [
     category: "Power",
     tagline: "White 65W GaN. Two USB-C ports. UK 3-pin plug.",
     description:
-      "UGREEN USB C Charger 65W Plug GaN 2C. White. Two USB-C ports, no USB-A. 65W max, and 65W total when charging both. UK 3-pin plug (BS 1363). The listing does not say the pins fold. In stock at £19.94 (RRP £29.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "UGREEN USB C Charger 65W Plug GaN 2C. White. Two USB-C ports, no USB-A. 65W max, and 65W total when charging both. UK 3-pin plug (BS 1363). The listing does not say the pins fold. In stock at £19.94 Prime member price (standard £29.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_30_NOV,
     details: [
       "65W GaN · 2× USB-C · no USB-A",
       "65W max · 65W total when charging both",
       "UK 3-pin plug (BS 1363). Listing does not say folding",
       "White · sold by UGREEN GROUP LIMITED UK · dispatched by Amazon",
-      "£19.94 (RRP £29.99), in stock, checked 26 Nov 2026",
+      "£19.94 Prime member price (standard £29.99), in stock, checked 30 Nov 2026",
     ],
     alNote:
-      "Amazon UK affiliate pick. Al does not dropship it. Dual USB-C, UK plug, 65W total if both ports are in use. £19.94 (RRP £29.99), in stock. " +
-      PRICE_CHECKED_26_NOV,
+      "Amazon UK affiliate pick. Al does not dropship it. Dual USB-C, UK plug, 65W total if both ports are in use. £19.94 Prime member price (standard £29.99), in stock. " +
+      PRICE_CHECKED_30_NOV,
     image: AMAZON_PRODUCT_IMAGES.ugreen65w,
     ...lifestylePhoto(
       "ugreen-65w-gan",
@@ -557,22 +560,21 @@ export const catalog: Product[] = [
     slug: "anker-240w-right-angle-cable",
     name: "Anker 240W Right-Angle USB-C Cable, 2-pack",
     amazonPick: true,
-    price: 15.19,
     category: "Power",
     tagline: "240W right-angle USB-C, 2-pack, 6 ft, braided.",
     description:
-      "Anker USB C Cable Right Angle, 240W, 2-pack, 6 ft, braided. 90-degree connectors, 10,000+ bends, 24-month warranty. In stock at £15.19, AnkerDirect UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "Anker USB C Cable Right Angle, 240W, 2-pack, 6 ft, braided. 90-degree connectors, 10,000+ bends, 24-month warranty. No new Amazon UK buy box when checked 30 Nov 2026 (used like-new offers only). Check price on Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_30_NOV,
     details: [
       "240W USB-C to USB-C · 2-pack · 6 ft each",
       "Right-angle / 90° connectors · braided",
       "10,000+ bends · 24-month warranty",
       "AnkerDirect UK",
-      "£15.19 · list £18.99, in stock, checked 26 Nov 2026",
+      "Check price on Amazon — no new buy box, checked 30 Nov 2026",
     ],
     alNote:
-      "A pair of right-angle leads. The brick cannot outrun a tired cable. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "A pair of right-angle leads. The brick cannot outrun a tired cable. No new Amazon UK buy box when last checked. Check price on Amazon. Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_30_NOV,
     image: AMAZON_PRODUCT_IMAGES.anker240wCable,
     ...lifestylePhoto(
       "anker-240w-right-angle-cable",
@@ -650,17 +652,17 @@ export const catalog: Product[] = [
     category: "Power",
     tagline: "70W GaN world adapter. UK/EU/AU/US. Black.",
     description:
-      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. In stock at £28.48 (RRP £39.99), MOMAX GLOBAL. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. In stock at £28.48 Prime member price (standard £39.99), MOMAX GLOBAL. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_30_NOV,
     details: [
       "70W GaN · UK / EU / AU / US sockets (+JP/CN listed)",
       "150+ countries · 7.7×5.5×5.3 cm · black",
       "MOMAX GLOBAL",
-      "£28.48 (RRP £39.99), in stock, checked 26 Nov 2026",
+      "£28.48 Prime member price (standard £39.99), in stock, checked 30 Nov 2026",
     ],
     alNote:
-      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. £28.48 Prime member price (standard £39.99), in stock. " +
+      PRICE_CHECKED_30_NOV,
     image: AMAZON_PRODUCT_IMAGES.momax70w,
     ...lifestylePhoto(
       "momax-70w-travel-adapter",
@@ -765,17 +767,17 @@ export const catalog: Product[] = [
     category: "Desk",
     tagline: "30×70 cm Studio mat. Spill-repellent cloth. Grey.",
     description:
-      "Logitech Desk Mat, Studio Series. Rubber base, 30×70 cm, 286 g, spill-repellent cloth surface, grey. In stock at £16.99, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "Logitech Desk Mat, Studio Series. Rubber base, 30×70 cm, 286 g, spill-repellent cloth surface, grey. In stock at £16.99, sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_30_NOV,
     details: [
       "Logitech Studio Series desk mat · grey",
       "30 × 70 cm · 286 g",
       "Spill-repellent cloth surface · rubber base",
-      "£16.99, in stock, dispatched by Amazon, checked 26 Nov 2026",
+      "£16.99, in stock, sold by Amazon, checked 30 Nov 2026",
     ],
     alNote:
-      "A mat. That is the whole job. Amazon UK affiliate pick. Al does not dropship Logitech. " +
-      PRICE_CHECKED_26_NOV,
+      "A mat. That is the whole job. Amazon UK affiliate pick. Al does not dropship Logitech. £16.99, in stock, sold by Amazon. " +
+      PRICE_CHECKED_30_NOV,
     image: AMAZON_PRODUCT_IMAGES.deskMatStudio,
     ...lifestylePhoto(
       "logitech-desk-mat-studio",
@@ -900,7 +902,7 @@ export const catalogDigest = catalog
   .map((p) => {
     const channel =
       p.price == null
-        ? "Check on Amazon. Amazon UK affiliate pick. Delivery is Amazon's. Live Amazon checkout may differ"
+        ? `${formatProductPrice(p)}. Amazon UK affiliate pick. Delivery is Amazon's. Live Amazon checkout may differ`
         : `${formatProductPrice(p)} approx. Amazon UK affiliate pick. Delivery is Amazon's. Live Amazon checkout may differ`;
     return `${p.slug} | ${p.name} | ${p.category} | ${p.tagline} | ${channel} | affiliate ${p.affiliateLabel}: ${p.affiliateUrl}`;
   })

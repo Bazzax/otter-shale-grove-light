@@ -48,7 +48,31 @@ describe("ugreen-65w-gan price", () => {
     assert.ok(product);
     assert.equal(typeof product.price, "number");
     assert.ok(Number.isFinite(product.price));
-    assert.ok(product.price! > 0);
+    assert.equal(product.price, 19.94);
+  });
+});
+
+describe("anker-240w-right-angle-cable price", () => {
+  it("omits a GBP snapshot when Amazon UK has no new buy box", () => {
+    const product = catalog.find((item) => item.slug === "anker-240w-right-angle-cable");
+    assert.ok(product);
+    assert.equal(product.price, undefined);
+  });
+});
+
+describe("logitech-desk-mat-studio price", () => {
+  it("keeps the Amazon-sold new price, not a third-party offer", () => {
+    const product = catalog.find((item) => item.slug === "logitech-desk-mat-studio");
+    assert.ok(product);
+    assert.equal(product.price, 16.99);
+  });
+});
+
+describe("momax-70w-travel-adapter price", () => {
+  it("keeps the Prime member GBP snapshot", () => {
+    const product = catalog.find((item) => item.slug === "momax-70w-travel-adapter");
+    assert.ok(product);
+    assert.equal(product.price, 28.48);
   });
 });
 

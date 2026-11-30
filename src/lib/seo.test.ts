@@ -166,6 +166,24 @@ describe("productJsonLd", () => {
       assert.equal(offers.availability, "https://schema.org/InStock", product.slug);
     }
   });
+
+  it("omits Offer price for anker-240w-right-angle-cable and marks OutOfStock", () => {
+    const product = catalog.find((item) => item.slug === "anker-240w-right-angle-cable");
+    assert.ok(product);
+    assert.equal(product.price, undefined);
+
+    const jsonLd = productJsonLd(product);
+    const offers = jsonLd.offers as {
+      price?: string;
+      priceCurrency?: string;
+      availability?: string;
+      url?: string;
+    };
+    assert.equal(offers.price, undefined);
+    assert.equal(offers.priceCurrency, undefined);
+    assert.equal(offers.availability, "https://schema.org/OutOfStock");
+    assert.ok(offers.url);
+  });
 });
 
 describe("vercel.json SEO redirects", () => {
