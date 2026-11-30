@@ -181,7 +181,7 @@ describe("vercel.json SEO redirects", () => {
       assert.match(rule.destination, /^https:\/\/alsaidropship\.com\//);
       assert.doesNotMatch(rule.destination, /www\.alsaidropship\.com/);
       assert.equal(rule.statusCode, 301);
-      assert.equal(rule.permanent, true);
+      assert.equal(rule.permanent, undefined);
       assert.ok(
         !rule.has?.some((condition) => condition.type === "host" && condition.value === "alsaidropship.com"),
         "apex host must not match the www redirect",
@@ -190,6 +190,15 @@ describe("vercel.json SEO redirects", () => {
     assert.equal(www[0]?.source, "/");
     assert.equal(www[0]?.destination, "https://alsaidropship.com/");
     assert.ok(www.some((rule) => rule.source === "/:path*" && rule.destination === "https://alsaidropship.com/:path*"));
+  });
+
+  it("does not set statusCode and permanent on the same redirect", () => {
+    for (const rule of redirects) {
+      assert.ok(
+        rule.statusCode == null || rule.permanent == null,
+        `${rule.source} must not combine statusCode and permanent`,
+      );
+    }
   });
 
   it("301s every retired shop and guide slug to its current path", () => {
@@ -215,7 +224,7 @@ describe("vercel.json SEO redirects", () => {
         assert.ok(rule, `missing ${source}`);
         assert.equal(rule.destination, `/guides/${to}`);
         assert.equal(rule.statusCode, 301);
-        assert.equal(rule.permanent, true);
+        assert.equal(rule.permanent, undefined);
       }
     }
 
@@ -225,7 +234,7 @@ describe("vercel.json SEO redirects", () => {
         assert.ok(rule, `missing ${source}`);
         assert.equal(rule.destination, `/shop/${to}`);
         assert.equal(rule.statusCode, 301);
-        assert.equal(rule.permanent, true);
+        assert.equal(rule.permanent, undefined);
       }
     }
   });
