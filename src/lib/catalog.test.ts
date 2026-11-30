@@ -41,3 +41,14 @@ describe("lifestyle product photos", () => {
     }
   });
 });
+
+describe("ugreen-65w-gan price", () => {
+  it("keeps a finite GBP snapshot so Product JSON-LD can emit offers.price", () => {
+    const product = catalog.find((item) => item.slug === "ugreen-65w-gan");
+    assert.ok(product);
+    assert.equal(typeof product.price, "number");
+    assert.ok(Number.isFinite(product.price));
+    assert.ok(product.price! > 0);
+  });
+});
+

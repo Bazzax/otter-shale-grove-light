@@ -1,6 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { catalog, PRODUCT_SLUG_REDIRECTS } from "./catalog.ts";
+import { PRICE_CURRENCY } from "./format.ts";
 import {
   APP_NAME,
   META_DESCRIPTION_MAX,
@@ -8,6 +10,7 @@ import {
   clipMetaDescription,
   documentTitle,
   pageHead,
+  productJsonLd,
   robotsForQueryParams,
 } from "./seo.ts";
 
@@ -116,3 +119,115 @@ describe("robots.txt", () => {
     assert.doesNotMatch(robotsTxt, /^Disallow: \/ask-al$/m);
   });
 });
+
+function readVercelConfig() {
+  const raw = readFileSync(new URL("../../vercel.json", import.meta.url), "utf8");
+  return JSON.parse(raw) as {
+    redirects: Array<{
+      source: string;
+      destination: string;
+      statusCode?: number;
+      permanent?: boolean;
+      has?: Array<{ type: string; value: string }>;
+    }>;
+  };
+}
+
+describe("productJsonLd", () => {
+  it("emits Offer price, GBP currency, and availability for ugreen-65w-gan", () => {
+    const product = catalog.find((item) => item.slug === "ugreen-65w-gan");
+    assert.ok(product);
+    assert.equal(typeof product.price, "number");
+    assert.ok(Number.isFinite(product.price));
+
+    const jsonLd = productJsonLd(product);
+    const offers = jsonLd.offers as {
+      price?: string;
+      priceCurrency?: string;
+      availability?: string;
+    };
+    assert.equal(offers.price, product.price!.toFixed(2));
+    assert.equal(offers.priceCurrency, PRICE_CURRENCY);
+    assert.equal(offers.priceCurrency, "GBP");
+    assert.equal(offers.availability, "https://schema.org/InStock");
+  });
+
+  it("includes price, priceCurrency, and availability on every priced catalog product", () => {
+    const priced = catalog.filter((item) => item.price != null);
+    assert.ok(priced.length > 0);
+    for (const product of priced) {
+      const offers = productJsonLd(product).offers as {
+        price?: string;
+        priceCurrency?: string;
+        availability?: string;
+      };
+      assert.equal(offers.price, product.price!.toFixed(2), product.slug);
+      assert.equal(offers.priceCurrency, "GBP", product.slug);
+      assert.equal(offers.availability, "https://schema.org/InStock", product.slug);
+    }
+  });
+});
+
+describe("vercel.json SEO redirects", () => {
+  const { redirects } = readVercelConfig();
+
+  it("301s www.alsaidropship.com to the apex host without looping", () => {
+    const www = redirects.filter(
+      (rule) =>
+        rule.has?.some((condition) => condition.type === "host" && condition.value === "www.alsaidropship.com"),
+    );
+    assert.ok(www.length >= 1);
+    for (const rule of www) {
+      assert.match(rule.destination, /^https:\/\/alsaidropship\.com\//);
+      assert.doesNotMatch(rule.destination, /www\.alsaidropship\.com/);
+      assert.equal(rule.statusCode, 301);
+      assert.equal(rule.permanent, true);
+      assert.ok(
+        !rule.has?.some((condition) => condition.type === "host" && condition.value === "alsaidropship.com"),
+        "apex host must not match the www redirect",
+      );
+    }
+    assert.equal(www[0]?.source, "/");
+    assert.equal(www[0]?.destination, "https://alsaidropship.com/");
+    assert.ok(www.some((rule) => rule.source === "/:path*" && rule.destination === "https://alsaidropship.com/:path*"));
+  });
+
+  it("301s every retired shop and guide slug to its current path", () => {
+    const pathRedirects = redirects.filter((rule) => !rule.has);
+    const destinationBySource = new Map(pathRedirects.map((rule) => [rule.source, rule]));
+
+    const guideBlock = guidesSource.slice(
+      guidesSource.indexOf("GUIDE_SLUG_REDIRECTS"),
+      guidesSource.indexOf("};", guidesSource.indexOf("GUIDE_SLUG_REDIRECTS")),
+    );
+    const fromGuideSource = Object.fromEntries(
+      [...guideBlock.matchAll(/"([a-z0-9-]+)": "([a-z0-9-]+)"/g)].map((match) => [match[1], match[2]]),
+    );
+    assert.deepEqual(Object.keys(fromGuideSource).sort(), [
+      "flight-legal-power-bank-prime-sale",
+      "packing-power-september",
+      "travel-desk-september",
+    ]);
+
+    for (const [from, to] of Object.entries(fromGuideSource)) {
+      for (const source of [`/guides/${from}`, `/guides/${from}/`]) {
+        const rule = destinationBySource.get(source);
+        assert.ok(rule, `missing ${source}`);
+        assert.equal(rule.destination, `/guides/${to}`);
+        assert.equal(rule.statusCode, 301);
+        assert.equal(rule.permanent, true);
+      }
+    }
+
+    for (const [from, to] of Object.entries(PRODUCT_SLUG_REDIRECTS)) {
+      for (const source of [`/shop/${from}`, `/shop/${from}/`]) {
+        const rule = destinationBySource.get(source);
+        assert.ok(rule, `missing ${source}`);
+        assert.equal(rule.destination, `/shop/${to}`);
+        assert.equal(rule.statusCode, 301);
+        assert.equal(rule.permanent, true);
+      }
+    }
+  });
+});
+

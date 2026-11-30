@@ -20,7 +20,7 @@ export const Route = createFileRoute("/guides/$slug")({
       throw redirect({
         to: "/guides/$slug",
         params: { slug: next },
-        statusCode: 308,
+        statusCode: 301,
       });
     }
   },

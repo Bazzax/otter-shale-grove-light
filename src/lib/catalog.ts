@@ -124,7 +124,7 @@ export const AMAZON_PICK_ASINS = {
   tomtoc14: "B0B4VG6XBP",
 } as const;
 
-/** Old shop slugs that must 308 to the current product path. */
+/** Old shop slugs that must 301 to the current product path. */
 export const PRODUCT_SLUG_REDIRECTS: Record<string, string> = {
   "arc-gan": "ugreen-65w-gan",
   "drift-75": "omoton-75-iso-uk-keyboard",

@@ -825,7 +825,7 @@ export const guides: Guide[] = [
   },
 ];
 
-/** Old dated slugs that must 308 to the current evergreen path. */
+/** Old dated slugs that must 301 to the current evergreen path. */
 export const GUIDE_SLUG_REDIRECTS: Record<string, string> = {
   "packing-power-september": "packing-power",
   "travel-desk-september": "travel-desk",
