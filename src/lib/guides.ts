@@ -395,14 +395,14 @@ export const PORTABLE_MONITOR_FAQS: GuideFaq[] = [
 export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
   {
     name: "Logitech Desk Mat, Studio Series",
-    description: "30×70 cm Studio mat in grey. Spill-repellent cloth, anti-slip base. £16.99, in stock, as checked 26 Nov 2026.",
+    description: "30×70 cm Studio mat in grey. Spill-repellent cloth, anti-slip base. £16.99, in stock, sold by Amazon, as checked 30 Nov 2026.",
     path: "/shop/logitech-desk-mat-studio",
     image: catalogItemImage("logitech-desk-mat-studio"),
     brand: "Logitech",
   },
   {
     name: "Anker 240W Right-Angle USB-C Cable, 2-pack",
-    description: "6 ft braided USB-C to USB-C, 90-degree plug, 240W, two cables in the pack. £15.19, as checked 26 Nov 2026.",
+    description: "6 ft braided USB-C to USB-C, 90-degree plug, 240W, two cables in the pack. Check price on Amazon — no new buy box, as checked 30 Nov 2026.",
     path: "/shop/anker-240w-right-angle-cable",
     image: catalogItemImage("anker-240w-right-angle-cable"),
     brand: "Anker",
@@ -423,7 +423,7 @@ export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
   },
   {
     name: "UGREEN 65W GaN Charger (2 USB-C, UK plug)",
-    description: "White 65W GaN brick, two USB-C ports, no USB-A, UK 3-pin plug. The listing does not say the pins fold. £19.94 (RRP £29.99), in stock, as checked 26 Nov 2026.",
+    description: "White 65W GaN brick, two USB-C ports, no USB-A, UK 3-pin plug. The listing does not say the pins fold. £19.94 Prime member price (standard £29.99), in stock, as checked 30 Nov 2026.",
     path: "/shop/ugreen-65w-gan",
     image: catalogItemImage("ugreen-65w-gan"),
     brand: "UGREEN",
@@ -486,7 +486,7 @@ export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
 export const BLACK_FRIDAY_2026_ITEMS: GuideListItem[] = [
   {
     name: "UGREEN 65W GaN Charger, 2 USB-C, UK plug (white)",
-    description: "£19.94 (RRP £29.99), in stock, as checked 26 Nov 2026.",
+    description: "£19.94 Prime member price (standard £29.99), in stock, as checked 30 Nov 2026.",
     path: "/shop/ugreen-65w-gan",
     image: catalogItemImage("ugreen-65w-gan"),
     brand: "UGREEN",
@@ -600,7 +600,7 @@ export const guides: Guide[] = [
     description:
       "Al's field notes on 65W GaN bricks for UK travel: dual USB-C, a UK 3-pin plug, heat, and the UGREEN Amazon UK pick versus a 100W folding brick.",
     published: "2026-09-23",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     relatedSlugs: ["ugreen-65w-gan", "belkin-5000-magnetic-power-bank", "tomtoc-14-laptop-case"],
     affiliateSlug: "ugreen-65w-gan",
   },
@@ -647,7 +647,7 @@ export const guides: Guide[] = [
     description:
       "Honest Amazon UK travel-desk kit: 100W GaN, a fold-flat stand, a quiet mouse, high-watt leads, and a 16-inch USB-C portable monitor. Tagged links.",
     published: "2026-09-24",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     itemList: {
       name: "Portable monitors compared for a travel desk",
       description:
@@ -689,7 +689,7 @@ export const guides: Guide[] = [
     description:
       "UK pins, EU sockets, hotel desks: what a 70W world charger must do, and when the MOMAX 70W adapter beats a pouch of plugs or a single-country GaN.",
     published: "2026-09-27",
-    updated: "2026-11-03",
+    updated: "2026-11-30",
     relatedSlugs: ["momax-70w-travel-adapter", "anker-100w-gan-charger", "ugreen-65w-gan", "anker-240w-right-angle-cable"],
     affiliateSlug: "momax-70w-travel-adapter",
   },
@@ -763,7 +763,7 @@ export const guides: Guide[] = [
     description:
       "UK tech gifts under £50, re-checked on Amazon UK on 13 Nov 2026. Chargers, hubs, a cabin-legal power bank and Q20i headphones. Prices are snapshots.",
     published: "2026-11-13",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     faqs: CHRISTMAS_UNDER_50_FAQS,
     itemList: {
       name: "Christmas tech gifts under £50, checked 13 Nov 2026",
@@ -789,7 +789,7 @@ export const guides: Guide[] = [
     description:
       "Black Friday 2026 Amazon UK prices for chargers, power banks, hubs and a stand on this site, checked 19 Nov 2026. Prices change — check on Amazon.",
     published: "2026-11-19",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     itemList: {
       name: "Black Friday 2026 UK tech roundup, checked 19 Nov 2026",
       description:

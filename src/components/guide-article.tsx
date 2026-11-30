@@ -129,8 +129,9 @@ function GanBody() {
       <p>
         <ShopLink slug="ugreen-65w-gan">UGREEN 65W GaN Charger (2 USB-C, UK plug)</ShopLink> is a white
         65W GaN with two USB-C ports and a UK 3-pin plug (BS 1363). The listing does not say the
-        pins fold. 65W max, and 65W total when both ports charge. £19.94 (RRP £29.99), in stock,
-        checked 26 Nov 2026. This is an Amazon UK affiliate pick. Al does not dropship it.
+        pins fold. 65W max, and 65W total when both ports charge. £19.94 Prime member price
+        (standard £29.99), in stock, checked 30 Nov 2026. This is an Amazon UK affiliate pick. Al
+        does not dropship it.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.ugreen65w} />
       <ul>
@@ -764,7 +765,8 @@ function TravelDeskBody() {
           Anker 240W Right-Angle USB-C Cable, 2-pack
         </ShopLink>{" "}
         is braided, six feet each, 90-degree ends, 10,000+ bends, 24-month warranty. Pack a pair.
-        Leave one at the desk.
+        Leave one at the desk. No new Amazon UK buy box when checked 30 Nov 2026 — check price on
+        Amazon.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.twinLead240} />
       <h2>Portable monitor for laptop: 16-inch ARZOPA Z1FC</h2>
@@ -1016,8 +1018,8 @@ function WorldAdapterBody() {
         </AmazonText>
         : UK, EU, AU, and US pins (JP/CN also listed), 150+ countries, 7.7×5.5×5.3 cm, black.
         Laptop and phones without a pouch of country plugs. I do not dropship it. The card is
-        affiliate. Read the listing for live stock. Approx. UK price, checked 3 Nov 2026. Amazon's
-        live checkout may differ.
+        affiliate. Read the listing for live stock. £28.48 Prime member price (standard £39.99), in
+        stock, as checked 30 Nov 2026. Amazon's live checkout may differ.
       </p>
       <p>
         This is the one I would pack if the itinerary leaves the UK wall. Hotel desks have one free
@@ -2148,14 +2150,13 @@ function ChristmasUnder50Body() {
       <h3>Logitech Desk Mat, Studio Series</h3>
       <p>
         A 30×70 cm Studio mat in grey, with a spill-repellent cloth surface and an anti-slip
-        base. Brand: Logitech. £16.99, as checked 26 Nov 2026, in stock, dispatched by Amazon.
+        base. Brand: Logitech. £16.99, as checked 30 Nov 2026, in stock, sold by Amazon.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.fieldMat} />
       <h3>Anker 240W Right-Angle USB-C Cable, 2-pack</h3>
       <p>
         Two 6 ft braided USB-C to USB-C cables with a 90-degree plug, rated 240W. Brand: Anker.
-        £15.19, as checked 26 Nov 2026, in stock, sold by AnkerDirect UK and dispatched by
-        Amazon.
+        Check price on Amazon — no new buy box when checked 30 Nov 2026.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.twinLead240} />
       <h3>Anker USB-C Hub, 7-in-1</h3>
@@ -2178,8 +2179,8 @@ function ChristmasUnder50Body() {
       <p>
         A white 65W GaN brick with two USB-C ports and no USB-A. 65W max, and 65W total when
         charging both. UK 3-pin plug (BS 1363). The listing does not say the pins fold. Brand:
-        UGREEN. £19.94 (RRP £29.99), in stock, as checked 26 Nov 2026. More on how I pick a travel
-        65W brick:{" "}
+        UGREEN. £19.94 Prime member price (standard £29.99), in stock, as checked 30 Nov 2026. More
+        on how I pick a travel 65W brick:{" "}
         <GuideLink slug="65w-gan-charger-travel">65W GaN chargers that actually travel</GuideLink>
         .
       </p>
@@ -2681,7 +2682,7 @@ const BLACK_FRIDAY_CAA_SOURCE =
 const BLACK_FRIDAY_CHARGERS: BlackFridayRow[] = [
   {
     name: "UGREEN 65W GaN Charger, 2 USB-C, UK plug (white)",
-    price: "£19.94 (RRP £29.99), in stock, checked 26 Nov 2026",
+    price: "£19.94 Prime member price (standard £29.99), in stock, checked 30 Nov 2026",
     asin: AMAZON_PICK_ASINS.ugreen65w,
     shopSlug: "ugreen-65w-gan",
   },
