@@ -458,9 +458,9 @@ function PackingPowerBody() {
         (ASIN B0DCBB2YTR) prints a nominal <strong className="font-medium text-ink">25,000mAh
         (90Wh)</strong> capacity. That is under 100Wh, so it is cabin-legal on all four if you
         stay inside two banks. A 3.7V sum from 25,000mAh is the wrong tool on this pack — use the
-        printed 90Wh. £65.55, price checked 19 Nov 2026 on Amazon.co.uk. The listing was in
-        stock that day. I did not re-check Anker UK’s own store, so that earlier £89.98
-        figure is out of this log — check on Amazon if you want a non-Amazon price.
+        printed 90Wh. 165W total output, with three USB-C ports at up to 100W each, plus a USB-A
+        port and two built-in USB-C cables. £65.55, list price £89.98, in stock, price checked 30
+        Nov 2026 on Amazon.co.uk. Amazon's live checkout may differ.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.ankerA1695} />
       <h3>INIU 10,000mAh 45W</h3>
@@ -499,40 +499,68 @@ function PackingPowerBody() {
       </p>
       <h2>What is the best cabin-legal power bank in the UK?</h2>
       <p>
-        For most UK travellers, the{" "}
+        For most UK travellers, the two cabin-legal banks worth naming first are the{" "}
         <AmazonText asin={AMAZON_PICK_ASINS.iniuP62}>
           INIU P62 20,000mAh 65W (model P62-E1, Mini)
         </AmazonText>{" "}
-        is the best all-round cabin-legal choice. It is about 73-74Wh, so it needs no airline
-        approval, and 65W USB-C covers phones, tablets and many lightweight laptops.
+        and the{" "}
+        <AmazonText asin={AMAZON_PICK_ASINS.ankerA1695}>
+          Anker 25,000mAh 165W bank (model A1695)
+        </AmazonText>
+        .
       </p>
       <p>
-        The three banks already on this page, the Anker 737, the INIU P63 and the ALOGIC Ark, are
-        still the ones to look at if you want as much capacity as you can carry under 100Wh, or
-        100W-140W for a hungrier laptop. The P62 sits beside them, not instead of them. It is not
-        the INIU 20,000mAh 45W (P51L) listed higher up this page.
+        The P62 is the all-round 65W pack: 20,000mAh, about 73–74Wh, so it needs no airline
+        approval under the CAA 100Wh line, and 65W USB-C covers phones, tablets and many
+        lightweight laptops. There was no featured offer on Amazon UK on 30 Nov 2026 — check on
+        Amazon. If the same page offers Classic and Mini, pick Mini / P62-E1. The tagged listing
+        is ASIN B0DB89DSHV.
       </p>
       <p>
-        The{" "}
+        The A1695 is the laptop bank: 25,000mAh, with 90Wh printed on the Amazon UK listing, 165W
+        total output and up to 100W on each of three USB-C ports. That 90Wh is still under 100Wh,
+        so it also needs no airline approval for the watt-hour limit. £65.55, list price £89.98,
+        in stock on Amazon UK on 30 Nov 2026 (ASIN B0DCBB2YTR). Amazon's live checkout may differ.
+      </p>
+      <p>
+        The CAA rules in force since 27 March 2026 say: a maximum of two power banks per person;
+        they must go in carry-on baggage, never the hold; they must not be recharged on board; and
+        they should not be used to charge other devices on board unless your airline allows it.
+        One P62 and one A1695 is a legal pair under that two-bank cap, and both sit under 100Wh. A
+        third bank is over the CAA limit. Airlines can still be stricter — use the airline table
+        on this page.
+      </p>
+      <p>
+        I am quoting the CAA, not inventing policy. The{" "}
         <a
-          href={CAA_PACK_RIGHT}
+          href={CAA_LITHIUM_RULES}
           target="_blank"
           rel="noopener noreferrer"
           className="text-clay hover:text-clay-dark"
         >
-          CAA pack-right page
+          changes page
         </a>{" "}
-        (checked 29 Oct 2026) puts it like this: “Under 100Wh are common in phones, laptops, and
-        cameras – it is recommended that you take these devices with you in the cabin.” Then:
-        “100Wh to 160Wh ... you require airline approval to carry these”. “Over 160Wh are
-        prohibited in passenger baggage”. And: “you can only take two power banks per person. These
-        should never be re-charged onboard the aircraft.”
+        puts it like this: “Maximum of two power banks per person.” “Must be carried in carry-on
+        baggage.” “Must not be recharged on board the aircraft.” “Should not be used to charge
+        other portable electronic devices on board the aircraft.” The{" "}
+        <a
+          href={CAA_PACKRIGHT_SHORT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-clay hover:text-clay-dark"
+        >
+          pack-right page
+        </a>{" "}
+        is the passenger wording: “you can only take two power banks per person. These should
+        never be re-charged onboard the aircraft.” If you want to use a bank in flight, the CAA
+        says check that your airline allows it.
       </p>
       <p>
-        I am not repeating the airline table or the mAh-to-Wh sum here. See the airline table in
-        our{" "}
-        <GuideLink slug="power-bank-on-plane-rules-uk">power banks on planes guide</GuideLink>.
-        That table covers six airlines.
+        The three banks already compared below — the Anker 737, the INIU P63 and the ALOGIC Ark —
+        remain the ones to look at if you want as much capacity as you can carry under 100Wh, or
+        100W–140W for a hungrier laptop. The P62 sits beside them, not instead of them. It is not
+        the INIU 20,000mAh 45W (P51L) listed higher up this page. A1695 sits in the airline-verdict
+        section above; I have put it in the table so the two named banks are in one place.
       </p>
       <div className="overflow-x-auto rounded-2xl bg-cream shadow-[var(--shadow-border)]">
         <table className="w-full min-w-[52rem] text-left text-sm">
@@ -550,11 +578,21 @@ function PackingPowerBody() {
             <tr className="border-t border-line align-top">
               <td className="px-4 py-3 font-medium text-ink">INIU P62 (P62-E1, Mini)</td>
               <td className="px-4 py-3">20,000mAh</td>
-              <td className="px-4 py-3">about 73-74Wh</td>
-              <td className="px-4 py-3">65W single USB-C</td>
-              <td className="px-4 py-3">No featured offer on Amazon UK, check on Amazon</td>
+              <td className="px-4 py-3">about 73–74Wh</td>
+              <td className="px-4 py-3">65W USB-C</td>
+              <td className="px-4 py-3">No featured offer on Amazon UK, 30 Nov 2026; check on Amazon</td>
               <td className="px-4 py-3">
                 <AmazonText asin={AMAZON_PICK_ASINS.iniuP62}>Amazon UK</AmazonText>
+              </td>
+            </tr>
+            <tr className="border-t border-line align-top">
+              <td className="px-4 py-3 font-medium text-ink">Anker A1695</td>
+              <td className="px-4 py-3">25,000mAh</td>
+              <td className="px-4 py-3">90Wh (printed on the Amazon UK listing)</td>
+              <td className="px-4 py-3">165W total, 100W per USB-C</td>
+              <td className="px-4 py-3">£65.55 (list £89.98), in stock, checked 30 Nov 2026</td>
+              <td className="px-4 py-3">
+                <AmazonText asin={AMAZON_PICK_ASINS.ankerA1695}>Amazon UK</AmazonText>
               </td>
             </tr>
             <tr className="border-t border-line align-top">
@@ -604,7 +642,10 @@ function PackingPowerBody() {
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-dust">Prices change daily; comparison table checked 26 Nov 2026.</p>
+      <p className="text-sm text-dust">
+        P62 and A1695 checked 30 Nov 2026; the other three rows were last checked 26 Nov 2026 (737:
+        10 Nov 2026) unless you also re-check them.
+      </p>
       <h3>INIU P62</h3>
       <p>
         The P62 is the smaller, cheaper 65W bank. 20,000mAh, about 73-74Wh. INIU's Cougar series
@@ -614,8 +655,8 @@ function PackingPowerBody() {
         inside the two-bank limit. Read the watt-hour rating printed on the case before you fly.
         Max output is 65W on USB-C1, with a second USB-C at 36W and a USB-A at 18W. Weight is about
         323g. It ships with a detachable 100W USB-C cable that can be used as a lanyard. It is not a
-        fixed built-in lead. No featured offer on Amazon UK, check on Amazon. The tagged listing is
-        the{" "}
+        fixed built-in lead. No featured offer on Amazon UK on 30 Nov 2026; check on Amazon. The
+        tagged listing is the{" "}
         <AmazonText asin={AMAZON_PICK_ASINS.iniuP62}>INIU P62-E1 Mini</AmazonText> (ASIN B0DB89DSHV).
         If Amazon shows a Classic size on the same page, pick Mini / P62-E1. This is an Amazon UK
         affiliate pick. Amazon's live checkout may differ.
@@ -1381,6 +1422,15 @@ function PowerBankLuggageBody() {
         phone will not last a delay, this is the tagged listing.
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.ankerZolo20k} />
+      <p>
+        The two banks I would name first for a cabin-legal pair —{" "}
+        <AmazonText asin={AMAZON_PICK_ASINS.iniuP62}>INIU P62</AmazonText> (no featured Amazon UK
+        offer on 30 Nov 2026; check on Amazon) and{" "}
+        <AmazonText asin={AMAZON_PICK_ASINS.ankerA1695}>Anker A1695</AmazonText> (£65.55, list
+        £89.98, in stock that day) — are on{" "}
+        <GuideLink slug="packing-power">what I'd pack for travel power</GuideLink>, with the CAA
+        two-bank rule.
+      </p>
       <h2>Anker 100W GaN is a wall charger, not a bank</h2>
       <p>
         <ShopLink slug="anker-100w-gan-charger">Anker 100W USB-C GaN Charger</ShopLink> is Anker’s
@@ -2409,7 +2459,11 @@ function PortableMonitorBody() {
         kickstand that works in landscape or portrait.
       </p>
       <h3>How it sits next to the panels people actually search</h3>
-      <p>Specs below are from manufacturer pages. Check live listings for current availability.</p>
+      <p>
+        Specs below are from manufacturer pages. Check live listings for current availability. A1
+        weight and ports are from the Amazon UK listing checked 30 Nov 2026 (742g in the bullet;
+        1.63 lb on the same page’s comparison table).
+      </p>
       <div className="overflow-x-auto rounded-2xl bg-cream shadow-[var(--shadow-border)]">
         <table className="w-full min-w-[48rem] text-left text-sm">
           <thead>
@@ -2430,6 +2484,16 @@ function PortableMonitorBody() {
               <td className="px-4 py-3">1.72 lb / 780g</td>
               <td className="px-4 py-3">2× USB-C (PD + DP Alt Mode) · 1× mini-HDMI 2.0</td>
               <td className="px-4 py-3">Built-in stand (portrait + landscape)</td>
+            </tr>
+            <tr className="border-t border-line align-top">
+              <td className="px-4 py-3 font-medium text-ink">
+                {/* Approved A1 ASIN B0BNL225SQ; listing also showed variant B0FFN32ZRZ. */}
+                <AmazonText asin="B0BNL225SQ">ARZOPA A1</AmazonText>
+              </td>
+              <td className="px-4 py-3">15.6 in · 1920×1080 · 60Hz</td>
+              <td className="px-4 py-3">742g / 1.63 lb</td>
+              <td className="px-4 py-3">2× USB-C (power/video) · 1× mini-HDMI 2.0</td>
+              <td className="px-4 py-3">Built-in kickstand</td>
             </tr>
             <tr className="border-t border-line align-top">
               <td className="px-4 py-3 font-medium text-ink">MSI PRO MP161 E2U</td>
@@ -2471,6 +2535,11 @@ function PortableMonitorBody() {
         the Z1RC job.
       </p>
       <p>
+        <strong>ARZOPA A1 - for you if</strong> you want the lighter, cheaper 15.6-inch 60Hz panel
+        that many answers already name, with a kickstand and mini-HDMI as well as dual USB-C.{" "}
+        <strong>Not for you if</strong> you want 144Hz or a 16.1-inch window; that is the Z1FC.
+      </p>
+      <p>
         <strong>MSI PRO MP161 E2U - for you if</strong> weight comes first and 60Hz is enough.{" "}
         <strong>Not for you if</strong> you care about colour gamut numbers (MSI lists 53% sRGB CIE
         1976) or want 144Hz.
@@ -2505,6 +2574,39 @@ function PortableMonitorBody() {
         If an answer names "ARZOPA" without the letters, check which one is linked. This guide's
         tagged card is the <strong>Z1FC</strong>.
       </p>
+      <h2>Z1FC or A1: which ARZOPA to pack?</h2>
+      <p>
+        The panel this bay already lists is the ARZOPA Z1FC. A lot of “best portable monitor”
+        answers name a different ARZOPA: the A1. They are not the same screen.
+      </p>
+      <p>
+        The A1 is the lighter, cheaper 15.6-inch 60Hz bag panel. The Z1FC is the larger, 144Hz
+        16.1-inch pick already in the bay. If you want one extra window that packs and you already
+        like 144Hz, stay with the Z1FC. If weight and a lower price matter more than refresh rate,
+        the A1 is the one those answers are talking about.
+      </p>
+      <p>
+        {/* Keep the approved A1 ASIN; Amazon also showed variant B0FFN32ZRZ in product information. */}
+        <AmazonText asin="B0BNL225SQ">ARZOPA A1</AmazonText> (Amazon UK, ASIN B0BNL225SQ): 15.6-inch
+        matte IPS, 1920×1080, 16:9, 60Hz, HDR10, dual USB-C plus mini-HDMI 2.0, built-in kickstand,
+        about 9.3mm thick. The listing calls it featherlight at 742g; the comparison table on the
+        same Amazon page says 1.63 lb. Three cables come in the box (USB-C data, HDMI to mini-HDMI,
+        USB-C power). £66.49 on Amazon UK on 30 Nov 2026, in stock, sold by ARZOPA Official Store
+        and dispatched by Amazon, while promotional stock lasts. A second offer of £99.99 was also
+        on the page that day; I have not stamped that as a list price. Amazon's live checkout may
+        differ. This is an Amazon UK affiliate pick. Al does not dropship ARZOPA.
+      </p>
+      <AmazonPick asin="B0BNL225SQ" />
+      <p>
+        <AmazonText asin={AMAZON_PICK_ASINS.secondWindow16}>ARZOPA Z1FC</AmazonText> (Amazon UK,
+        ASIN B0CJCBQYDY): 16.1-inch matte, 1920×1080, 16:9, 144Hz, 106% sRGB, two USB-C ports plus
+        Mini HDMI, dual speakers. £85.46 on Amazon UK on 30 Nov 2026, in stock, while promotional
+        stock lasts, matching the card already on this page. Amazon's live checkout may differ.
+      </p>
+      <p>
+        If an answer just says “ARZOPA” and links a 15.6-inch 60Hz screen, that is the A1, not the
+        Z1FC.
+      </p>
       <h2>Questions people type</h2>
       <dl className="space-y-6">
         {PORTABLE_MONITOR_FAQS.map((item) => (
@@ -2533,10 +2635,21 @@ function PortableMonitorBody() {
           <a
             href={PORTABLE_MONITOR_SOURCES.amazonUk}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow sponsored"
             className="text-clay hover:text-clay-dark"
           >
             amazon.co.uk/dp/B0CJCBQYDY
+          </a>
+        </li>
+        <li>
+          Amazon UK ARZOPA A1 Grey (ASIN B0BNL225SQ), checked 30 Nov 2026:{" "}
+          <a
+            href={PORTABLE_MONITOR_SOURCES.a1Amazon}
+            target="_blank"
+            rel="noopener noreferrer nofollow sponsored"
+            className="text-clay hover:text-clay-dark"
+          >
+            amazon.co.uk/dp/B0BNL225SQ
           </a>
         </li>
         <li>
@@ -2617,6 +2730,28 @@ function PortableMonitorBody() {
             className="text-clay hover:text-clay-dark"
           >
             nytimes.com/wirecutter/reviews/best-portable-monitor
+          </a>
+        </li>
+        <li>
+          PCMag UK A1 review (context, not a price source):{" "}
+          <a
+            href={PORTABLE_MONITOR_SOURCES.pcmagA1}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-clay hover:text-clay-dark"
+          >
+            uk.pcmag.com/monitors/152941/arzopa-a1-portable-monitor
+          </a>
+        </li>
+        <li>
+          Tom's Hardware A1 review (context, not a price source):{" "}
+          <a
+            href={PORTABLE_MONITOR_SOURCES.tomsA1}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-clay hover:text-clay-dark"
+          >
+            tomshardware.com/monitors/portable-monitors/arzopa-a1-15-6-inch-portable-monitor-review
           </a>
         </li>
       </ul>

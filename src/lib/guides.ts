@@ -1,4 +1,4 @@
-import { getProduct, productDisplaySrc } from "@/lib/catalog";
+import { affiliateProduct, getProduct, productDisplaySrc } from "@/lib/catalog";
 
 function catalogItemImage(slug: string) {
   const product = getProduct(slug);
@@ -366,7 +366,9 @@ export const CHRISTMAS_UNDER_50_FAQS: GuideFaq[] = [
 
 export const PORTABLE_MONITOR_SOURCES = {
   z1fc: "https://www.arzopa.com/products/arzopa-z1fc-gray-144hz-portable-gaming-monitor-16-1-screen",
-  amazonUk: "https://www.amazon.co.uk/dp/B0CJCBQYDY?tag=alsaidropship-21",
+  amazonUk: affiliateProduct("B0CJCBQYDY"),
+  /** Approved A1 listing; Amazon's product-information block also showed variant B0FFN32ZRZ. */
+  a1Amazon: affiliateProduct("B0BNL225SQ"),
   msiSpec: "https://us.msi.com/Portable-Monitor/PRO-MP161-E2U/Specification",
   msiUk: "https://uk.msi.com/Portable-Monitor/PRO-MP161-E2U/Overview",
   asus: "https://www.asus.com/uk/displays-desktops/monitors/zenscreen/asus-zenscreen-mb16ahv/techspec/",
@@ -374,6 +376,9 @@ export const PORTABLE_MONITOR_SOURCES = {
   z1rc: "https://www.arzopa.com/products/z1rc-2k-portable-monitor",
   z1fcVsZ1rc: "https://www.arzopa.com/blogs/guide/arzopa-z1fc-vs-z1rc",
   wirecutter: "https://www.nytimes.com/wirecutter/reviews/best-portable-monitor/",
+  pcmagA1: "https://uk.pcmag.com/monitors/152941/arzopa-a1-portable-monitor",
+  tomsA1:
+    "https://www.tomshardware.com/monitors/portable-monitors/arzopa-a1-15-6-inch-portable-monitor-review",
 } as const;
 
 export const PORTABLE_MONITOR_FAQS: GuideFaq[] = [
@@ -388,6 +393,10 @@ export const PORTABLE_MONITOR_FAQS: GuideFaq[] = [
   {
     q: "Z1FC or Z1RC for a second screen on trains and hotel desks?",
     a: "Z1FC if you want 144Hz and the travel or gaming pick. Z1RC if the work is code, sheets, or long documents and you want the taller 16:10 2.5K panel. Same bag class either way.",
+  },
+  {
+    q: "Z1FC or A1 for a second screen on trains and hotel desks?",
+    a: "Z1FC if you want the 16.1-inch 144Hz panel this bay already lists (£85.46 on Amazon UK, 30 Nov 2026). A1 if you want the lighter 15.6-inch 60Hz panel (£66.49 that day, sold by ARZOPA Official Store). Both are 1080p with USB-C and mini-HDMI. Check the live listing; prices change.",
   },
 ];
 
@@ -634,7 +643,7 @@ export const guides: Guide[] = [
     description:
       "Anker, UGREEN, Belkin, and a hotel-desk hub — plus the CAA cabin rule: power banks in hand luggage only, max two, under 100Wh. Tagged Amazon UK picks.",
     published: "2026-09-23",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     faqs: PACKING_POWER_FAQS,
     relatedSlugs: ["ugreen-65w-gan", "belkin-5000-magnetic-power-bank", "anker-7-in-1-usb-c-hub", "anker-maggo-10000-power-bank"],
     affiliateSlug: "ugreen-65w-gan",
@@ -723,7 +732,7 @@ export const guides: Guide[] = [
     description:
       "Yes. A power bank goes in hand luggage, not the hold. Under 100Wh is fine; 100–160Wh needs airline approval; over 160Wh is not allowed. Check your airline.",
     published: "2026-10-12",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     relatedSlugs: ["belkin-5000-magnetic-power-bank", "anker-maggo-10000-power-bank", "anker-100w-gan-charger"],
     affiliateSlug: "anker-maggo-10000-power-bank",
   },
@@ -813,7 +822,7 @@ export const guides: Guide[] = [
     description:
       "A portable monitor for laptop work: USB-C video, HDMI fallback, and the ARZOPA portable monitor this bay lists — the ARZOPA Z1FC. For trains and hotel desks.",
     published: "2026-09-30",
-    updated: "2026-11-26",
+    updated: "2026-11-30",
     faqs: PORTABLE_MONITOR_FAQS,
     relatedSlugs: [
       "arzopa-z1fc-portable-monitor",
