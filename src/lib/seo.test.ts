@@ -112,25 +112,26 @@ describe("query-targeted guides", () => {
   });
 });
 
-describe("30 Nov 2026 guide restamps", () => {
+describe("2 Dec 2026 guide restamps", () => {
   it("stamps A1 vs Z1FC on the portable-monitor guide without a shop slug", () => {
-    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-11-30"/);
+    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-12-02"/);
     assert.match(guidesSource, /Z1FC or A1 for a second screen on trains and hotel desks\?/);
     assert.match(guidesSource, /affiliateProduct\("B0BNL225SQ"\)/);
     assert.match(guidesSource, /affiliateProduct\("B0CJCBQYDY"\)/);
     assert.match(powerBankBody, /Z1FC or A1: which ARZOPA to pack\?/);
-    assert.match(powerBankBody, /£66\.49 on Amazon UK on 30 Nov 2026/);
-    assert.match(powerBankBody, /£85\.46 on Amazon UK on 30 Nov 2026/);
+    assert.match(powerBankBody, /£99\.99 on Amazon UK on 2 Dec 2026/);
     assert.match(powerBankBody, /asin="B0BNL225SQ"/);
-    assert.doesNotMatch(powerBankBody, /£89\.96/);
+    assert.doesNotMatch(powerBankBody, /£66\.49/);
+    assert.doesNotMatch(powerBankBody, /£85\.46/);
+    assert.doesNotMatch(powerBankBody, /while promotional stock lasts/);
     assert.doesNotMatch(guidesSource, /slug: "arzopa-a1/);
   });
 
   it("names P62 and A1695 together with the CAA two-bank rule on packing-power", () => {
-    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-11-30"/);
+    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-12-02"/);
     assert.match(powerBankBody, /two cabin-legal banks worth naming first/);
-    assert.match(powerBankBody, /No featured offer on Amazon UK on 30 Nov 2026/);
-    assert.match(powerBankBody, /£65\.55, list price £89\.98, in stock, price checked 30\s+Nov 2026/);
+    assert.match(powerBankBody, /No featured offer on Amazon UK on 2 Dec 2026/);
+    assert.match(powerBankBody, /£74\.99, list price £89\.98, in stock, price checked 2\s+Dec 2026/);
     assert.match(powerBankBody, /Maximum of two power banks per person/);
     assert.match(powerBankBody, /Must not be recharged on board the aircraft/);
     assert.match(powerBankBody, /Should not be used to charge other portable electronic devices/);
@@ -196,6 +197,24 @@ describe("productJsonLd", () => {
 
   it("omits Offer price for anker-240w-right-angle-cable and marks OutOfStock", () => {
     const product = catalog.find((item) => item.slug === "anker-240w-right-angle-cable");
+    assert.ok(product);
+    assert.equal(product.price, undefined);
+
+    const jsonLd = productJsonLd(product);
+    const offers = jsonLd.offers as {
+      price?: string;
+      priceCurrency?: string;
+      availability?: string;
+      url?: string;
+    };
+    assert.equal(offers.price, undefined);
+    assert.equal(offers.priceCurrency, undefined);
+    assert.equal(offers.availability, "https://schema.org/OutOfStock");
+    assert.ok(offers.url);
+  });
+
+  it("omits Offer price for momax-70w-travel-adapter and marks OutOfStock", () => {
+    const product = catalog.find((item) => item.slug === "momax-70w-travel-adapter");
     assert.ok(product);
     assert.equal(product.price, undefined);
 

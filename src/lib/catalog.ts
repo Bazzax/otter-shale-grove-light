@@ -195,16 +195,19 @@ const PRICE_CHECKED_26_NOV =
 const PRICE_CHECKED_30_NOV =
   "Approx. UK price, checked 30 Nov 2026. Amazon's live checkout may differ.";
 
+const PRICE_CHECKED_2_DEC =
+  "Approx. UK price, checked 2 Dec 2026. Amazon's live checkout may differ.";
+
 export const catalog: Product[] = [
   {
     slug: "soundcore-q20i",
     name: "Soundcore Anker Q20i hybrid ANC foldable headphones",
     amazonPick: true,
-    price: 29.99,
+    price: 39.99,
     category: "Audio",
     tagline: "Hybrid ANC over-ears. Foldable. Up to 40 hours with ANC on.",
     description:
-      "Soundcore Anker Q20i hybrid active noise cancelling foldable headphones. Over-ear, black. Four built-in mics filter background noise in an office, on a train, or on a street — noise cancellation is not available in AUX mode. Wireless mode uses BassUp; the 3.5 mm jack unlocks Hi-Res audio. Up to 40 hours with ANC on; 5 minutes of charging gives 4 hours. Multipoint switches audio between phone and laptop. Transparency mode keeps announcements in. The free soundcore app adds AI translation between over 100 languages, EQ customisation, mode adjustment, and customised white noise. Listing overview: 16 Ohms, 20 kHz frequency response, 95 dB sensitivity, model Q20i. Approx. UK price is a snapshot from 10 Nov 2026 — Amazon’s live checkout may differ.",
+      "Soundcore Anker Q20i hybrid active noise cancelling foldable headphones. Over-ear, black. Four built-in mics filter background noise in an office, on a train, or on a street — noise cancellation is not available in AUX mode. Wireless mode uses BassUp; the 3.5 mm jack unlocks Hi-Res audio. Up to 40 hours with ANC on; 5 minutes of charging gives 4 hours. Multipoint switches audio between phone and laptop. Transparency mode keeps announcements in. The free soundcore app adds AI translation between over 100 languages, EQ customisation, mode adjustment, and customised white noise. Listing overview: 16 Ohms, 20 kHz frequency response, 95 dB sensitivity, model Q20i. £39.99 (list £49.99). Approx. UK price is a snapshot from 2 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "Hybrid ANC · transparency · four built-in mics (ANC off in AUX)",
       "Over-ear, foldable, black · 3.5 mm jack · BassUp / AUX Hi-Res",
@@ -230,22 +233,22 @@ export const catalog: Product[] = [
     slug: "omoton-75-iso-uk-keyboard",
     name: "OMOTON 75% ISO-UK Mechanical Keyboard",
     amazonPick: true,
-    price: 48.44,
+    price: 59.99,
     category: "Desk",
     tagline: "75% ISO-UK layout. Tri-mode wireless. QMK/VIA.",
     description:
-      "OMOTON Mechanical Keyboard Gaming 75% ISO-UK, tri-mode wireless, QMK/VIA. ISO-UK layout, UK legends, large Enter key. Hot-swappable, gasket mount, RGB backlit, 4000mAh battery, volume knob. In stock at £48.44 when checked, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "OMOTON Mechanical Keyboard Gaming 75% ISO-UK, tri-mode wireless, QMK/VIA. ISO-UK layout, UK legends, large Enter key. Hot-swappable, gasket mount, RGB backlit, 4000mAh battery, volume knob. In stock at £59.99, sold by OMO MAISON, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "ISO-UK layout · UK legends · large Enter key",
       "Tri-mode wireless",
       "QMK/VIA",
       "Hot-swappable · gasket mount · RGB backlit · 4000mAh battery · volume knob",
-      "£48.44, checked 26 Nov 2026",
+      "£59.99, sold by OMO MAISON, dispatched by Amazon, checked 2 Dec 2026",
     ],
     alNote:
       "This is the UK ISO board on the card. US-layout 75% boards are a different listing. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.omoton75,
     ...lifestylePhoto(
       "omoton-75-iso-uk-keyboard",
@@ -261,22 +264,22 @@ export const catalog: Product[] = [
     slug: "ugreen-65w-gan",
     name: "UGREEN 65W GaN Charger (2 USB-C, UK plug)",
     amazonPick: true,
-    price: 19.94,
+    price: 20.99,
     category: "Power",
     tagline: "White 65W GaN. Two USB-C ports. UK 3-pin plug.",
     description:
-      "UGREEN USB C Charger 65W Plug GaN 2C. White. Two USB-C ports, no USB-A. 65W max, and 65W total when charging both. UK 3-pin plug (BS 1363). The listing does not say the pins fold. In stock at £19.94 Prime member price (standard £29.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_30_NOV,
+      "UGREEN USB C Charger 65W Plug GaN 2C. White. Two USB-C ports, no USB-A. 65W max, and 65W total when charging both. UK 3-pin plug (BS 1363). The listing does not say the pins fold. In stock at £20.99 (list £29.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "65W GaN · 2× USB-C · no USB-A",
       "65W max · 65W total when charging both",
       "UK 3-pin plug (BS 1363). Listing does not say folding",
       "White · sold by UGREEN GROUP LIMITED UK · dispatched by Amazon",
-      "£19.94 Prime member price (standard £29.99), in stock, checked 30 Nov 2026",
+      "£20.99 (list £29.99), in stock, checked 2 Dec 2026",
     ],
     alNote:
-      "Amazon UK affiliate pick. Al does not dropship it. Dual USB-C, UK plug, 65W total if both ports are in use. £19.94 Prime member price (standard £29.99), in stock. " +
-      PRICE_CHECKED_30_NOV,
+      "Amazon UK affiliate pick. Al does not dropship it. Dual USB-C, UK plug, 65W total if both ports are in use. £20.99 (list £29.99), in stock. " +
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.ugreen65w,
     ...lifestylePhoto(
       "ugreen-65w-gan",
@@ -292,11 +295,11 @@ export const catalog: Product[] = [
     slug: "samsung-t7-ssd-2tb",
     name: "Samsung T7 Portable SSD 2TB",
     amazonPick: true,
-    price: 307.97,
+    price: 288,
     category: "Storage",
     tagline: "Portable 2TB SSD. USB 3.0. Indigo blue.",
     description:
-      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. Approx. UK price is a snapshot from 26 Nov 2026 — Amazon’s live checkout may differ.",
+      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. £288.00 (RRP £457.89). Approx. UK price is a snapshot from 2 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "2 TB portable SSD · indigo blue · 2.5-inch form factor",
       "USB 3.0 interface (listing overview) · USB connectivity",
@@ -350,22 +353,22 @@ export const catalog: Product[] = [
     slug: "anker-7-in-1-usb-c-hub",
     name: "Anker USB-C Hub, 7-in-1",
     amazonPick: true,
-    price: 15.99,
+    price: 17.99,
     category: "Desk",
     tagline: "7-in-1 USB-C hub. 4K@60Hz HDMI. 85W max PD. Grey.",
     description:
-      "Anker USB C Hub, 7-in-1. 4K@60Hz HDMI, 85W max PD, 2× USB 3.0 plus 1 USB-C data, SD/TF reader. Charger not included. Grey. 18-month warranty. In stock at £15.99 (RRP £24.99), AnkerDirect UK, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "Anker USB C Hub, 7-in-1. 4K@60Hz HDMI, 85W max PD, 2× USB 3.0 plus 1 USB-C data, SD/TF reader. Charger not included. Grey. 18-month warranty. In stock at £17.99 Prime member price (standard £24.99), AnkerDirect UK, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "7-in-1 · 4K@60Hz HDMI · SD/TF reader",
       "2× USB 3.0 + 1 USB-C data",
       "85W max PD · charger not included",
       "Grey · 18-month warranty · AnkerDirect UK · dispatched by Amazon",
-      "£15.99 (RRP £24.99), in stock, checked 10 Nov 2026",
+      "£17.99 Prime member price (standard £24.99), in stock, checked 2 Dec 2026",
     ],
     alNote:
-      "A 7-in-1 stick, not a dual-monitor dock. 85W max PD, charger not in the box. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "A 7-in-1 stick, not a dual-monitor dock. 85W max PD, charger not in the box. Amazon UK affiliate pick. Al does not dropship it. £17.99 Prime member price (standard £24.99), in stock. " +
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.anker7in1,
     ...lifestylePhoto(
       "anker-7-in-1-usb-c-hub",
@@ -380,22 +383,22 @@ export const catalog: Product[] = [
     slug: "benq-screenbar",
     name: "BenQ ScreenBar Monitor Light Bar",
     amazonPick: true,
-    price: 75.65,
+    price: 89,
     category: "Desk",
     tagline: "Monitor light bar. Auto-dimming. 2700K-6500K. USB-powered.",
     description:
-      "BenQ ScreenBar Monitor Light Bar. Auto dimming, glare-free, adjustable colour temperature, universal clamp, USB-powered. Clamp for 1-3 cm monitors. Touch control. 2700K-6500K, 230-955 lux. Aluminium, 800 g. In stock at £75.65 (RRP £89), BenQ UK Webstore, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "BenQ ScreenBar Monitor Light Bar. Auto dimming, glare-free, adjustable colour temperature, universal clamp, USB-powered. Clamp for 1-3 cm monitors. Touch control. 2700K-6500K, 230-955 lux. Aluminium, 800 g. In stock at £89.00, BenQ UK Webstore, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "Auto-dimming sensor · touch control",
       "2700K-6500K · 230-955 lux",
       "Clamp for 1-3 cm monitors · USB-powered",
       "Aluminium · 800 g · BenQ UK Webstore · dispatched by Amazon",
-      "£75.65 (RRP £89), in stock, checked 26 Nov 2026",
+      "£89.00, BenQ UK Webstore, in stock, checked 2 Dec 2026",
     ],
     alNote:
       "A light bar that sits on the monitor, not a desk lamp. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.benqScreenbar,
     ...lifestylePhoto(
       "benq-screenbar",
@@ -410,11 +413,11 @@ export const catalog: Product[] = [
     slug: "soundcore-liberty-4-nc",
     name: "Anker Soundcore Liberty 4 NC adaptive ANC earbuds",
     amazonPick: true,
-    price: 45.59,
+    price: 52.24,
     category: "Audio",
     tagline: "Adaptive ANC earbuds. Up to 98.5% noise reduction. IPX4.",
     description:
-      "Anker Soundcore Liberty 4 NC adaptive noise cancelling wireless earbuds in velvet black. Adaptive ANC 2.0 adjusts to ear canals and the surroundings; the listing says the buds cancel up to 98.5% of noise. 11 mm custom-tuned drivers, Hi-Res wireless audio, and LDAC — the listing says that transfers 3× more data than regular Bluetooth. HearID 2.0 finds a sound profile; the EQ is fully adjustable, or pick from 22 presets. Battery: 10 hours per charge or 50 hours with the case in normal mode; 8 hours / 40 hours with ANC on. Bluetooth 5.3, multipoint, quick pairing with Android, and auto-play and pause on wear. IPX4 water-resistance for light rain or a spill. Six beamforming mics and an AI algorithm for calls. In the box: Liberty 4 NC, charging case (listing says it extends battery life up to 50 hours), pre-installed XS/S/M/L ear tips, and a USB-C charging cable. Listing overview: in-ear, 10 Ohms, 20 kHz, 102 dB, no jack, model A3947. Approx. UK price is a snapshot from 19 Nov 2026 — Amazon’s live checkout may differ.",
+      "Anker Soundcore Liberty 4 NC adaptive noise cancelling wireless earbuds in velvet black. Adaptive ANC 2.0 adjusts to ear canals and the surroundings; the listing says the buds cancel up to 98.5% of noise. 11 mm custom-tuned drivers, Hi-Res wireless audio, and LDAC — the listing says that transfers 3× more data than regular Bluetooth. HearID 2.0 finds a sound profile; the EQ is fully adjustable, or pick from 22 presets. Battery: 10 hours per charge or 50 hours with the case in normal mode; 8 hours / 40 hours with ANC on. Bluetooth 5.3, multipoint, quick pairing with Android, and auto-play and pause on wear. IPX4 water-resistance for light rain or a spill. Six beamforming mics and an AI algorithm for calls. In the box: Liberty 4 NC, charging case (listing says it extends battery life up to 50 hours), pre-installed XS/S/M/L ear tips, and a USB-C charging cable. Listing overview: in-ear, 10 Ohms, 20 kHz, 102 dB, no jack, model A3947. £52.24, AnkerDirect UK. Approx. UK price is a snapshot from 2 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "Adaptive ANC 2.0 · listing says up to 98.5% noise reduction",
       "11 mm drivers · Hi-Res wireless · LDAC",
@@ -441,22 +444,22 @@ export const catalog: Product[] = [
     slug: "tomtoc-14-laptop-case",
     name: "tomtoc 360 Protective 14-inch Laptop Case",
     amazonPick: true,
-    price: 22.39,
+    price: 27.99,
     category: "Carry",
     tagline: "Structured 14-inch case. 360 CornerArmor. Navy. Not a sleeve.",
     description:
-      "tomtoc 360 Protective Laptop Case for 14-inch MacBook Pro. Also fits Dell XPS 14 and 13.8-inch Surface Laptop. Water-resistant. 360 CornerArmor, drop-tested. GRS recycled water-resistant fabric, YKK zips, front pocket and strap. Navy blue. It is a structured protective case, not a plain sleeve. In stock at £22.39, tomtoc EU Official, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "tomtoc 360 Protective Laptop Case for 14-inch MacBook Pro. Also fits Dell XPS 14 and 13.8-inch Surface Laptop. Water-resistant. 360 CornerArmor, drop-tested. GRS recycled water-resistant fabric, YKK zips, front pocket and strap. Navy blue. It is a structured protective case, not a plain sleeve. In stock at £27.99, tomtoc EU Official, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "Structured 360 protective case for 14-inch MacBook Pro",
       "Also listed for Dell XPS 14 and 13.8-inch Surface Laptop",
       "360 CornerArmor, drop-tested · GRS recycled water-resistant fabric",
       "YKK zips · front pocket and strap · navy blue",
-      "£22.39, in stock, tomtoc EU Official, dispatched by Amazon, checked 26 Nov 2026",
+      "£27.99, in stock, tomtoc EU Official, dispatched by Amazon, checked 2 Dec 2026",
     ],
     alNote:
       "A structured case with a pocket, not a thin sleeve. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.tomtoc14,
     ...lifestylePhoto(
       "tomtoc-14-laptop-case",
@@ -471,22 +474,22 @@ export const catalog: Product[] = [
     slug: "anker-100w-gan-charger",
     name: "Anker 100W USB-C GaN Charger",
     amazonPick: true,
-    price: 37.99,
+    price: 44.99,
     category: "Power",
     tagline: "100W GaN, 3 ports, smart display, foldable plug.",
     description:
-      "Anker 100W USB C Charger, 3-port GaN, smart display, touch control. USB-C cable included. 100W max, 2× USB-C + 1 USB-A, foldable plug 69×55×34 mm, 95W+5W mode, 18-month warranty, dark grey. £37.99 · list £59.89. In stock, AnkerDirect UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "Anker 100W USB C Charger, 3-port GaN, smart display, touch control. USB-C cable included. 100W max, 2× USB-C + 1 USB-A, foldable plug 69×55×34 mm, 95W+5W mode, 18-month warranty, dark grey. £44.99 · list £59.89. In stock, AnkerDirect UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "100W max · 2× USB-C + 1 USB-A",
       "Smart display · touch control · USB-C cable included",
       "Foldable plug 69×55×34 mm · 95W+5W mode · dark grey",
       "18-month warranty · AnkerDirect UK",
-      "£37.99 · list £59.89, in stock, checked 10 Nov 2026",
+      "£44.99 · list £59.89, in stock, checked 2 Dec 2026",
     ],
     alNote:
       "One socket, three ports, a display. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.anker100w,
     ...lifestylePhoto(
       "anker-100w-gan-charger",
@@ -501,22 +504,22 @@ export const catalog: Product[] = [
     slug: "ugreen-laptop-stand",
     name: "UGREEN Laptop Stand",
     amazonPick: true,
-    price: 13.24,
+    price: 15.99,
     category: "Desk",
     tagline: "Adjustable aluminium stand. Folds. Carry bag. 8-17.3 inch.",
     description:
-      "UGREEN Laptop Stand for Desk, adjustable, portable aluminium, folding, with carry bag, for 8-17.3 inch laptops. Aluminium alloy, 5 height settings, scratch-resistant padding, silver. In stock at £13.24 (list price £17.99), sold by UGREEN GROUP LIMITED UK, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_19_NOV,
+      "UGREEN Laptop Stand for Desk, adjustable, portable aluminium, folding, with carry bag, for 8-17.3 inch laptops. Aluminium alloy, 5 height settings, scratch-resistant padding, silver. In stock at £15.99 Prime member price (standard £17.33), list £17.99, sold by UGREEN GROUP LIMITED UK, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "Adjustable aluminium stand · 5 height settings",
       "Folds · carry bag included",
       "For 8-17.3 inch laptops · scratch-resistant padding · silver",
       "UGREEN GROUP LIMITED UK",
-      "£13.24 (list price £17.99), in stock, checked 19 Nov 2026",
+      "£15.99 Prime member price (standard £17.33), list £17.99, in stock, checked 2 Dec 2026",
     ],
     alNote:
-      "A fold-flat riser, not a standing desk. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_19_NOV,
+      "A fold-flat riser, not a standing desk. Amazon UK affiliate pick. Al does not dropship it. £15.99 Prime member price (standard £17.33), list £17.99, in stock. " +
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.ugreenStand,
     ...lifestylePhoto(
       "ugreen-laptop-stand",
@@ -589,22 +592,22 @@ export const catalog: Product[] = [
     slug: "arzopa-z1fc-portable-monitor",
     name: "ARZOPA Z1FC 16.1-inch Portable Monitor",
     amazonPick: true,
-    price: 85.46,
+    price: 99.99,
     category: "Desk",
     tagline: "16.1 inch FHD 144Hz. Matte. 2× USB-C + mini HDMI.",
     description:
-      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £85.46, ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £99.99, ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "16.1 in FHD 1920×1080 · 144 Hz · Z1FC",
       "106% sRGB · HDR · matte · black",
       "2× USB-C + mini HDMI · dual speakers",
       "ARZOPA Official Store",
-      "£85.46, in stock, checked 26 Nov 2026",
+      "£99.99, ARZOPA Official Store, in stock, checked 2 Dec 2026",
     ],
     alNote:
       "A backpack panel, not a desktop. Your USB-C port has to do video. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.arzopaZ1fc,
     ...lifestylePhoto(
       "arzopa-z1fc-portable-monitor",
@@ -619,21 +622,21 @@ export const catalog: Product[] = [
     slug: "logitech-c920s-webcam",
     name: "Logitech C920S HD Pro Webcam",
     amazonPick: true,
-    price: 37.99,
+    price: 49.99,
     category: "Desk",
     tagline: "1080p/30fps webcam. Privacy shutter. Dual stereo mics.",
     description:
-      "Logitech C920S HD Pro Webcam, Full HD 1080p/30fps. Built-in privacy shutter, dual stereo mics, autofocus, black. It is a webcam, not a cover or clip. In stock at £37.99 (RRP £84.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "Logitech C920S HD Pro Webcam, Full HD 1080p/30fps. Built-in privacy shutter, dual stereo mics, autofocus, black. It is a webcam, not a cover or clip. In stock at £49.99 (RRP £84.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "Logitech C920S HD Pro · 1080p/30fps webcam",
       "Built-in privacy shutter · dual stereo mics · autofocus",
       "Black · sold by Amazon",
-      "£37.99 (RRP £84.99), in stock, checked 26 Nov 2026",
+      "£49.99 (RRP £84.99), in stock, sold by Amazon, checked 2 Dec 2026",
     ],
     alNote:
       "A webcam. Close the shutter when you leave. Amazon UK affiliate pick. Al does not dropship Logitech. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.c920s,
     ...lifestylePhoto(
       "logitech-c920s-webcam",
@@ -648,21 +651,20 @@ export const catalog: Product[] = [
     slug: "momax-70w-travel-adapter",
     name: "MOMAX 70W GaN Universal Travel Adapter",
     amazonPick: true,
-    price: 28.48,
     category: "Power",
     tagline: "70W GaN world adapter. UK/EU/AU/US. Black.",
     description:
-      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. In stock at £28.48 Prime member price (standard £39.99), MOMAX GLOBAL. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_30_NOV,
+      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026). This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "70W GaN · UK / EU / AU / US sockets (+JP/CN listed)",
       "150+ countries · 7.7×5.5×5.3 cm · black",
       "MOMAX GLOBAL",
-      "£28.48 Prime member price (standard £39.99), in stock, checked 30 Nov 2026",
+      "Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026)",
     ],
     alNote:
-      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. £28.48 Prime member price (standard £39.99), in stock. " +
-      PRICE_CHECKED_30_NOV,
+      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026). " +
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.momax70w,
     ...lifestylePhoto(
       "momax-70w-travel-adapter",
@@ -677,22 +679,22 @@ export const catalog: Product[] = [
     slug: "ugreen-6-in-1-dual-monitor-dock",
     name: "UGREEN 6-in-1 Dual Monitor USB-C Dock",
     amazonPick: true,
-    price: 22.99,
+    price: 25.99,
     category: "Desk",
     tagline: "Entry-level 6-in-1. Dual 4K@60Hz HDMI. 100W PD.",
     description:
-      "UGREEN Laptop Docking Station Dual Monitor, 6-in-1 Dual 4K@60Hz USB C Hub. 2× HDMI (dual 4K@60Hz), 100W USB-C PD, 5Gbps USB-C data, 2× USB-A, space grey. Entry-level 6-in-1 hub. In stock at £22.99, UGREEN GROUP LIMITED UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "UGREEN Laptop Docking Station Dual Monitor, 6-in-1 Dual 4K@60Hz USB C Hub. 2× HDMI (dual 4K@60Hz), 100W USB-C PD, 5Gbps USB-C data, 2× USB-A, space grey. Entry-level 6-in-1 hub. In stock at £25.99 Prime member price (standard £29.99), UGREEN GROUP LIMITED UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "6-in-1 USB-C hub · space grey",
       "2× HDMI · dual 4K@60Hz",
       "100W USB-C PD · 5Gbps USB-C data · 2× USB-A",
       "UGREEN GROUP LIMITED UK",
-      "£22.99 · list £29.99, in stock, checked 10 Nov 2026",
+      "£25.99 Prime member price (standard £29.99), in stock, checked 2 Dec 2026",
     ],
     alNote:
-      "An entry-level dual-HDMI hub, not a thunderbolt dock. Confirm your laptop can drive two screens. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "An entry-level dual-HDMI hub, not a thunderbolt dock. Confirm your laptop can drive two screens. Amazon UK affiliate pick. Al does not dropship it. £25.99 Prime member price (standard £29.99), in stock. " +
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.ugreenDualDock,
     brand: "UGREEN",
     asin: AMAZON_PICK_ASINS.twinViewDock,
@@ -703,22 +705,22 @@ export const catalog: Product[] = [
     slug: "logitech-mx-keys-mini",
     name: "Logitech MX Keys Mini for Mac",
     amazonPick: true,
-    price: 63.99,
+    price: 76.39,
     category: "Desk",
     tagline: "Mac version with UK (QWERTY UK) layout. Pale Grey. Compact, backlit Bluetooth.",
     description:
-      "Logitech MX Keys Mini for Mac Minimalist Wireless Keyboard, Pale Grey, QWERTY UK English. Mac version with UK (QWERTY UK) layout. Compact, Bluetooth, smart backlit keys, USB-C, Easy-Switch, 29.6×13.2×2.1 cm. Model 920-010525. It also works with Windows, but the modifier-key legends are Mac (Command, Option). It is a keyboard, not a desk mat. In stock at £63.99 (RRP £84.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_26_NOV,
+      "Logitech MX Keys Mini for Mac Minimalist Wireless Keyboard, Pale Grey, QWERTY UK English. Mac version with UK (QWERTY UK) layout. Compact, Bluetooth, smart backlit keys, USB-C, Easy-Switch, 29.6×13.2×2.1 cm. Model 920-010525. It also works with Windows, but the modifier-key legends are Mac (Command, Option). It is a keyboard, not a desk mat. In stock at £76.39 (RRP £84.99), sold by LBM Direct Limited. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "MX Keys Mini for Mac · Pale Grey · UK (QWERTY UK) layout",
       "Bluetooth · smart backlit keys · USB-C · Easy-Switch",
       "Works with Windows; Mac modifier-key legends (Command, Option)",
-      "29.6×13.2×2.1 cm · model 920-010525 · sold by Amazon",
-      "£63.99 (RRP £84.99), in stock, checked 26 Nov 2026",
+      "29.6×13.2×2.1 cm · model 920-010525 · sold by LBM Direct Limited",
+      "£76.39 (RRP £84.99), in stock, sold by LBM Direct Limited, checked 2 Dec 2026",
     ],
     alNote:
       "Mac version with UK (QWERTY UK) layout, Pale Grey. It also works with Windows, but the modifier keys are labelled for Mac. Amazon UK affiliate pick. Al does not dropship Logitech. " +
-      PRICE_CHECKED_26_NOV,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.mxKeysMini,
     ...lifestylePhoto(
       "logitech-mx-keys-mini",
@@ -792,21 +794,21 @@ export const catalog: Product[] = [
     slug: "anker-maggo-10000-power-bank",
     name: "Anker MagGo 10,000mAh Qi2 Power Bank",
     amazonPick: true,
-    price: 49.99,
+    price: 55.99,
     category: "Power",
     tagline: "10,000 mAh Qi2. 15W wireless. Smart display. White.",
     description:
-      "Anker MagGo Power Bank, 10,000mAh Qi2-certified, 15W max. USB-C, smart display, white. 10,000 mAh is about 37Wh at 3.7V (10,000 × 3.7 ÷ 1000). £49.99 (RRP £89.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      "Anker MagGo Power Bank, 10,000mAh Qi2-certified, 15W max. USB-C, smart display, white. 10,000 mAh is about 37Wh at 3.7V (10,000 × 3.7 ÷ 1000). £55.99 (RRP £89.99). This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_2_DEC,
     details: [
       "Anker MagGo · 10,000 mAh · about 37Wh at 3.7V",
       "Qi2-certified · 15W max wireless · USB-C",
       "Smart display · white",
-      "£49.99 · RRP £89.99, checked 10 Nov 2026",
+      "£55.99 · RRP £89.99, checked 2 Dec 2026",
     ],
     alNote:
       "Ten thousand milliamp-hours at 3.7V is about 37Wh. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED,
+      PRICE_CHECKED_2_DEC,
     image: AMAZON_PRODUCT_IMAGES.maggo10000,
     ...lifestylePhoto(
       "anker-maggo-10000-power-bank",
