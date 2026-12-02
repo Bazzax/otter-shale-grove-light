@@ -48,7 +48,7 @@ describe("ugreen-65w-gan price", () => {
     assert.ok(product);
     assert.equal(typeof product.price, "number");
     assert.ok(Number.isFinite(product.price));
-    assert.equal(product.price, 19.94);
+    assert.equal(product.price, 20.99);
   });
 });
 
@@ -69,10 +69,14 @@ describe("logitech-desk-mat-studio price", () => {
 });
 
 describe("momax-70w-travel-adapter price", () => {
-  it("keeps the Prime member GBP snapshot", () => {
+  it("omits a GBP snapshot when the Amazon UK listing is unavailable", () => {
     const product = catalog.find((item) => item.slug === "momax-70w-travel-adapter");
     assert.ok(product);
-    assert.equal(product.price, 28.48);
+    assert.equal(product.price, undefined);
+    assert.match(
+      product.details.join(" "),
+      /Check price on Amazon — currently unavailable on Amazon UK \(checked 2 Dec 2026\)/,
+    );
   });
 });
 
