@@ -112,15 +112,17 @@ describe("query-targeted guides", () => {
   });
 });
 
-describe("2 Dec 2026 guide restamps", () => {
+describe("4 Dec 2026 guide restamps", () => {
   it("stamps A1 vs Z1FC on the portable-monitor guide without a shop slug", () => {
-    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-12-02"/);
+    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-12-04"/);
     assert.match(guidesSource, /Z1FC or A1 for a second screen on trains and hotel desks\?/);
     assert.match(guidesSource, /affiliateProduct\("B0BNL225SQ"\)/);
     assert.match(guidesSource, /affiliateProduct\("B0CJCBQYDY"\)/);
     assert.match(powerBankBody, /Z1FC or A1: which ARZOPA to pack\?/);
-    assert.match(powerBankBody, /£99\.99 on Amazon UK on 2 Dec 2026/);
+    assert.match(powerBankBody, /£89\.99 Prime member price \(standard £99\.99\)/);
+    assert.match(powerBankBody, /£99\.99 Prime member price \(standard £129\.99\)/);
     assert.match(powerBankBody, /asin="B0BNL225SQ"/);
+    assert.doesNotMatch(powerBankBody, /Both were £99\.99/);
     assert.doesNotMatch(powerBankBody, /£66\.49/);
     assert.doesNotMatch(powerBankBody, /£85\.46/);
     assert.doesNotMatch(powerBankBody, /while promotional stock lasts/);
@@ -128,9 +130,9 @@ describe("2 Dec 2026 guide restamps", () => {
   });
 
   it("names P62 and A1695 together with the CAA two-bank rule on packing-power", () => {
-    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-12-02"/);
+    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-12-04"/);
     assert.match(powerBankBody, /two cabin-legal banks worth naming first/);
-    assert.match(powerBankBody, /No featured offer on Amazon UK on 2 Dec 2026/);
+    assert.match(powerBankBody, /£46\.99, in stock on Amazon UK on 4 Dec 2026/);
     assert.match(powerBankBody, /£74\.99, list price £89\.98, in stock, price checked 2\s+Dec 2026/);
     assert.match(powerBankBody, /Maximum of two power banks per person/);
     assert.match(powerBankBody, /Must not be recharged on board the aircraft/);
@@ -217,6 +219,7 @@ describe("productJsonLd", () => {
     const product = catalog.find((item) => item.slug === "momax-70w-travel-adapter");
     assert.ok(product);
     assert.equal(product.price, undefined);
+    assert.equal(product.affiliateUrl, undefined);
 
     const jsonLd = productJsonLd(product);
     const offers = jsonLd.offers as {
@@ -228,7 +231,8 @@ describe("productJsonLd", () => {
     assert.equal(offers.price, undefined);
     assert.equal(offers.priceCurrency, undefined);
     assert.equal(offers.availability, "https://schema.org/OutOfStock");
-    assert.ok(offers.url);
+    assert.equal(offers.url, "https://alsaidropship.com/shop/momax-70w-travel-adapter");
+    assert.doesNotMatch(offers.url ?? "", /amazon\.co\.uk/i);
   });
 });
 

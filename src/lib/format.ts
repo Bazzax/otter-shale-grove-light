@@ -12,7 +12,9 @@ export function formatPrice(amount: number) {
 }
 
 /** Whole-bay display helper. Amazon picks are GBP listing snapshots. */
-export function formatProductPrice(product: { price?: number }) {
-  if (product.price == null) return "Check price on Amazon";
+export function formatProductPrice(product: { price?: number; affiliateUrl?: string }) {
+  if (product.price == null) {
+    return product.affiliateUrl == null ? "No longer listed" : "Check price on Amazon";
+  }
   return formatPrice(product.price);
 }

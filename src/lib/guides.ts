@@ -340,7 +340,7 @@ export const CHRISTMAS_TECH_GIFT_FAQS: GuideFaq[] = [
 export const CHRISTMAS_UNDER_50_FAQS: GuideFaq[] = [
   {
     q: "Which Christmas tech gifts under £50 are on this site today?",
-    a: "Only products I re-checked on the Amazon UK buy box on 2 Dec 2026 and found under £50: the Logitech Desk Mat, the Anker 240W USB-C cable 2-pack, the Anker 7-in-1 USB-C hub, the UGREEN laptop stand, the UGREEN 65W GaN charger, the UGREEN 6-in-1 dual-monitor dock, the tomtoc 14-inch laptop case, the Soundcore Anker Q20i headphones, the Anker 100W GaN charger, and the INIU P51L and P50 power banks. The INIU P62 is on the page with no featured offer — it is not a confirmed under-£50 pick. Amazon’s live checkout may differ.",
+    a: "Only products I re-checked on the Amazon UK buy box and found under £50: the Logitech Desk Mat, the Anker 240W USB-C cable 2-pack, the Anker 7-in-1 USB-C hub, the UGREEN laptop stand, the UGREEN 65W GaN charger, the UGREEN 6-in-1 dual-monitor dock, the tomtoc 14-inch laptop case, the Soundcore Anker Q20i headphones, the Anker 100W GaN charger (£44.99 Prime member price on 4 Dec 2026), and the INIU P51L, P50 (£29.99, list £32.99 on 4 Dec 2026) and P62 (£46.99 on 4 Dec 2026) power banks. Amazon’s live checkout may differ.",
   },
   {
     q: "Are these Amazon UK prices still right?",
@@ -356,11 +356,11 @@ export const CHRISTMAS_UNDER_50_FAQS: GuideFaq[] = [
   },
   {
     q: "Why is the OMOTON UK-layout keyboard not on this list?",
-    a: "This guide only includes site products I could re-verify under £50 on the Amazon UK buy box on 2 Dec 2026. The OMOTON 75% ISO-UK board was £59.99 that day, sold by OMO MAISON and dispatched by Amazon, so it stays off this list. If you need a UK layout, check the live shop page and then Amazon.",
+    a: "This guide only includes site products I could re-verify under £50 on the Amazon UK buy box. The OMOTON 75% ISO-UK board was £55.85 (list £69.99) on 4 Dec 2026, sold by OMO MAISON and dispatched by Amazon, so it stays off this list. If you need a UK layout, check the live shop page and then Amazon.",
   },
   {
     q: "Why are the Belkin magnetic bank, the Logitech C920S and the MOMAX adapter missing?",
-    a: "The Belkin listing I reached was an Amazon Global Store / Amazon EU offer that would not ship to the checked location, so it is not a confirmed UK buy box here. The C920S is £49.99 (RRP £84.99), sold by Amazon, on 2 Dec 2026 — under £50 on the shop, but it was not re-added to this gift list. The MOMAX 70W adapter is currently unavailable on Amazon UK (checked 2 Dec 2026). Check on Amazon.",
+    a: "The Belkin 5000mAh magnetic bank is £34.99 (list £39.99), sold by Amazon, on 4 Dec 2026 — under £50 on the shop, but it was not re-added to this gift list. The C920S is £37.99 (RRP £84.99), sold by Amazon, on 4 Dec 2026 — under £50 on the shop, but it was not re-added to this gift list. The MOMAX 70W adapter is no longer listed on Amazon UK (checked 4 Dec 2026).",
   },
 ];
 
@@ -396,7 +396,7 @@ export const PORTABLE_MONITOR_FAQS: GuideFaq[] = [
   },
   {
     q: "Z1FC or A1 for a second screen on trains and hotel desks?",
-    a: "Z1FC if you want the 16.1-inch 144Hz panel this bay already lists. A1 if you want the lighter 15.6-inch 60Hz panel. Both were £99.99 on Amazon UK on 2 Dec 2026 (A1 sold by ARZOPA Official Store; Z1FC at ARZOPA Official Store), so pick on size and refresh rate, not price. Both are 1080p with USB-C and mini-HDMI. Check the live listing; prices change.",
+    a: "Z1FC if you want the 16.1-inch 144Hz panel this bay already lists (£99.99 Prime member price, standard £129.99 on 4 Dec 2026). A1 if you want the lighter 15.6-inch 60Hz panel (£89.99 Prime member price, standard £99.99). Both are 1080p with USB-C and mini-HDMI. Check the live listing; prices change.",
   },
 ];
 
@@ -459,7 +459,7 @@ export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
   },
   {
     name: "INIU P50 10,000mAh 45W",
-    description: "10,000mAh, about 37Wh at 3.7V, 45W, detachable USB-C cable. Cabin-legal under 100Wh. £27.99, as checked 2 Dec 2026. No shop card — tagged listing is on the packing-power guide.",
+    description: "10,000mAh, about 37Wh at 3.7V, 45W, detachable USB-C cable. Cabin-legal under 100Wh. £29.99 (list £32.99), as checked 4 Dec 2026. No shop card — tagged listing is on the packing-power guide.",
     url: "https://www.amazon.co.uk/dp/B0DQD385HN?tag=alsaidropship-21",
     brand: "INIU",
   },
@@ -472,14 +472,14 @@ export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
   },
   {
     name: "Anker 100W USB-C GaN Charger",
-    description: "3-port GaN charger with a smart display, touch control and a foldable plug. 69 × 55 × 34 mm. 100W max on USB-C1 and USB-C2. £44.99 (list £59.89), as checked 2 Dec 2026.",
+    description: "3-port GaN charger with a smart display, touch control and a foldable plug. 69 × 55 × 34 mm. 100W max on USB-C1 and USB-C2. £44.99 Prime member price (standard £59.89), as checked 4 Dec 2026.",
     path: "/shop/anker-100w-gan-charger",
     image: catalogItemImage("anker-100w-gan-charger"),
     brand: "Anker",
   },
   {
     name: "INIU P62 20,000mAh 65W (P62-E1, Mini)",
-    description: "20,000mAh, about 73-74Wh, 65W USB-C, detachable 100W cable. Cabin-legal under 100Wh. Check on Amazon: currently no featured offer on 2 Dec 2026 — not a confirmed under-£50 pick. If Amazon shows a Classic size, pick Mini / P62-E1.",
+    description: "20,000mAh, about 73-74Wh, 65W USB-C, detachable 100W cable. Cabin-legal under 100Wh. £46.99, as checked 4 Dec 2026. If Amazon shows a Classic size, pick Mini / P62-E1.",
     url: "https://www.amazon.co.uk/dp/B0DB89DSHV?tag=alsaidropship-21",
     brand: "INIU",
   },
@@ -495,7 +495,7 @@ export const BLACK_FRIDAY_2026_ITEMS: GuideListItem[] = [
   },
   {
     name: "Anker 100W USB-C GaN Charger",
-    description: "3 ports, smart display, foldable plug. £44.99 (list £59.89), as checked 2 Dec 2026.",
+    description: "3 ports, smart display, foldable plug. £44.99 Prime member price (standard £59.89), as checked 4 Dec 2026.",
     path: "/shop/anker-100w-gan-charger",
     image: catalogItemImage("anker-100w-gan-charger"),
     brand: "Anker",
@@ -521,19 +521,19 @@ export const BLACK_FRIDAY_2026_ITEMS: GuideListItem[] = [
   },
   {
     name: "INIU P50 Ultra Mini 10,000mAh 45W Power Bank",
-    description: "£27.99, as checked 2 Dec 2026.",
+    description: "£29.99 (list £32.99), as checked 4 Dec 2026.",
     url: "https://www.amazon.co.uk/dp/B0DQD385HN?tag=alsaidropship-21",
     brand: "INIU",
   },
   {
     name: "INIU P62-E1 Mini 20,000mAh 65W Laptop Power Bank",
-    description: "Check on Amazon. Amazon UK showed no featured offer when checked 2 Dec 2026.",
+    description: "£46.99, as checked 4 Dec 2026.",
     url: "https://www.amazon.co.uk/dp/B0DB89DSHV?tag=alsaidropship-21",
     brand: "INIU",
   },
   {
     name: "Belkin 5,000mAh Magnetic Wireless Power Bank",
-    description: "£27.99, was £39.99 (30% off), in stock, sold and dispatched by Amazon, as checked 23 Nov 2026.",
+    description: "£34.99 (list £39.99), sold by Amazon, as checked 4 Dec 2026.",
     path: "/shop/belkin-5000-magnetic-power-bank",
     image: catalogItemImage("belkin-5000-magnetic-power-bank"),
     brand: "Belkin",
@@ -561,7 +561,7 @@ export const BLACK_FRIDAY_2026_ITEMS: GuideListItem[] = [
   },
   {
     name: "Anker Soundcore Liberty 4 NC earbuds",
-    description: "£52.24, AnkerDirect UK, as checked 2 Dec 2026.",
+    description: "£52.24 Prime member price (standard £74.99, list £79.99), AnkerDirect UK, as checked 4 Dec 2026.",
     path: "/shop/soundcore-liberty-4-nc",
     image: catalogItemImage("soundcore-liberty-4-nc"),
     brand: "Soundcore",
@@ -573,7 +573,7 @@ export const TRAVEL_DESK_MONITORS: GuideListItem[] = [
   {
     name: "ARZOPA Z1FC",
     description:
-      "16.1-inch FHD 1920×1080, 144Hz portable monitor. Official net weight 1.72 lb / 780g. USB-C can carry video and power on one cable when the laptop supports DisplayPort Alt Mode.",
+      "16.1-inch FHD 1920×1080, 144Hz portable monitor. Official net weight 1.72 lb / 780g. USB-C can carry video and power on one cable when the laptop supports DisplayPort Alt Mode. £99.99 Prime member price (standard £129.99), as checked 4 Dec 2026.",
     path: "/shop/arzopa-z1fc-portable-monitor",
     image: catalogItemImage("arzopa-z1fc-portable-monitor"),
     brand: "ARZOPA",
@@ -613,7 +613,7 @@ export const guides: Guide[] = [
     description:
       "Over-ear isolation or buds you can pocket? Al compares Soundcore Q20i hybrid ANC headphones and Liberty 4 NC earbuds for trains, bikes and offices.",
     published: "2026-09-23",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     relatedSlugs: ["soundcore-q20i", "soundcore-liberty-4-nc"],
     affiliateSlug: "soundcore-q20i",
   },
@@ -636,7 +636,7 @@ export const guides: Guide[] = [
     description:
       "Anker, UGREEN, Belkin, and a hotel-desk hub — plus the CAA cabin rule: power banks in hand luggage only, max two, under 100Wh. Tagged Amazon UK picks.",
     published: "2026-09-23",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     faqs: PACKING_POWER_FAQS,
     relatedSlugs: ["ugreen-65w-gan", "belkin-5000-magnetic-power-bank", "anker-7-in-1-usb-c-hub", "anker-maggo-10000-power-bank"],
     affiliateSlug: "ugreen-65w-gan",
@@ -649,11 +649,11 @@ export const guides: Guide[] = [
     description:
       "Honest Amazon UK travel-desk kit: 100W GaN, a fold-flat stand, a quiet mouse, high-watt leads, and a 16-inch USB-C portable monitor. Tagged links.",
     published: "2026-09-24",
-    updated: "2026-11-30",
+    updated: "2026-12-04",
     itemList: {
       name: "Portable monitors compared for a travel desk",
       description:
-        "ARZOPA Z1FC versus ViewSonic TD1656-2K. The old 13-inch SideTrak Solo Pro listing now redirects to Luxor’s freestanding portable monitors category. Specs from manufacturer pages where still live. No UK prices.",
+        "ARZOPA Z1FC versus ViewSonic TD1656-2K. The old 13-inch SideTrak Solo Pro listing now redirects to Luxor’s freestanding portable monitors category. Specs from manufacturer pages where still live. Z1FC UK price is a snapshot; the two alternatives have no verified UK price.",
       items: TRAVEL_DESK_MONITORS,
     },
     relatedSlugs: [
@@ -691,7 +691,7 @@ export const guides: Guide[] = [
     description:
       "UK pins, EU sockets, hotel desks: what a 70W world charger must do, and when the MOMAX 70W adapter beats a pouch of plugs or a single-country GaN.",
     published: "2026-09-27",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     relatedSlugs: ["momax-70w-travel-adapter", "anker-100w-gan-charger", "ugreen-65w-gan", "anker-240w-right-angle-cable"],
     affiliateSlug: "momax-70w-travel-adapter",
   },
@@ -725,7 +725,7 @@ export const guides: Guide[] = [
     description:
       "Yes. A power bank goes in hand luggage, not the hold. Under 100Wh is fine; 100–160Wh needs airline approval; over 160Wh is not allowed. Check your airline.",
     published: "2026-10-12",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     relatedSlugs: ["belkin-5000-magnetic-power-bank", "anker-maggo-10000-power-bank", "anker-100w-gan-charger"],
     affiliateSlug: "anker-maggo-10000-power-bank",
   },
@@ -765,7 +765,7 @@ export const guides: Guide[] = [
     description:
       "UK tech gifts under £50, re-checked on Amazon UK on 2 Dec 2026. Chargers, hubs, a cabin-legal power bank and Q20i headphones. Prices are snapshots.",
     published: "2026-11-13",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     faqs: CHRISTMAS_UNDER_50_FAQS,
     itemList: {
       name: "Christmas tech gifts under £50, checked 2 Dec 2026",
@@ -789,13 +789,13 @@ export const guides: Guide[] = [
     metaTitle: "Black Friday 2026 UK Tech Deals: Chargers & Power Banks",
     kicker: "Power",
     description:
-      "Black Friday 2026 Amazon UK prices for chargers, power banks, hubs and a stand on this site. Deals have ended; prices rechecked 2 Dec 2026. Prices change — check on Amazon.",
+      "Black Friday 2026 Amazon UK prices for chargers, power banks, hubs and a stand on this site. Deals have ended; prices rechecked 4 Dec 2026. Prices change — check on Amazon.",
     published: "2026-11-19",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     itemList: {
-      name: "Black Friday 2026 UK tech roundup, rechecked 2 Dec 2026",
+      name: "Black Friday 2026 UK tech roundup, rechecked 4 Dec 2026",
       description:
-        "Black Friday deals have ended. Site products re-checked on the Amazon UK buy box on 2 Dec 2026. Prices can change without notice.",
+        "Black Friday deals have ended. Site products re-checked on the Amazon UK buy box on 4 Dec 2026. Prices can change without notice.",
       items: BLACK_FRIDAY_2026_ITEMS,
     },
     relatedSlugs: [
@@ -815,7 +815,7 @@ export const guides: Guide[] = [
     description:
       "A portable monitor for laptop work: USB-C video, HDMI fallback, and the ARZOPA portable monitor this bay lists — the ARZOPA Z1FC. For trains and hotel desks.",
     published: "2026-09-30",
-    updated: "2026-12-02",
+    updated: "2026-12-04",
     faqs: PORTABLE_MONITOR_FAQS,
     relatedSlugs: [
       "arzopa-z1fc-portable-monitor",

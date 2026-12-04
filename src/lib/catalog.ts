@@ -166,7 +166,8 @@ type ProductBase = {
   /** Manufacturer brand when the Amazon listing names one. */
   brand?: string;
   asin: string;
-  affiliateUrl: string;
+  /** Tagged Amazon UK URL. Omit when the listing is gone so the site never links a 404. */
+  affiliateUrl?: string;
   affiliateLabel: string;
   featured?: boolean;
 };
@@ -178,6 +179,12 @@ export type Product = ProductBase & {
 
 export function isAmazonPick(product: Product): boolean {
   return product.amazonPick === true;
+}
+
+export function hasAmazonBuyLink(
+  product: Pick<ProductBase, "affiliateUrl">,
+): product is ProductBase & { affiliateUrl: string } {
+  return Boolean(product.affiliateUrl);
 }
 
 const PRICE_CHECKED =
@@ -197,6 +204,9 @@ const PRICE_CHECKED_30_NOV =
 
 const PRICE_CHECKED_2_DEC =
   "Approx. UK price, checked 2 Dec 2026. Amazon's live checkout may differ.";
+
+const PRICE_CHECKED_4_DEC =
+  "Approx. UK price, checked 4 Dec 2026. Amazon's live checkout may differ.";
 
 export const catalog: Product[] = [
   {
@@ -233,22 +243,22 @@ export const catalog: Product[] = [
     slug: "omoton-75-iso-uk-keyboard",
     name: "OMOTON 75% ISO-UK Mechanical Keyboard",
     amazonPick: true,
-    price: 59.99,
+    price: 55.85,
     category: "Desk",
     tagline: "75% ISO-UK layout. Tri-mode wireless. QMK/VIA.",
     description:
-      "OMOTON Mechanical Keyboard Gaming 75% ISO-UK, tri-mode wireless, QMK/VIA. ISO-UK layout, UK legends, large Enter key. Hot-swappable, gasket mount, RGB backlit, 4000mAh battery, volume knob. In stock at £59.99, sold by OMO MAISON, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "OMOTON Mechanical Keyboard Gaming 75% ISO-UK, tri-mode wireless, QMK/VIA. ISO-UK layout, UK legends, large Enter key. Hot-swappable, gasket mount, RGB backlit, 4000mAh battery, volume knob. In stock at £55.85 (list £69.99), sold by OMO MAISON, dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "ISO-UK layout · UK legends · large Enter key",
       "Tri-mode wireless",
       "QMK/VIA",
       "Hot-swappable · gasket mount · RGB backlit · 4000mAh battery · volume knob",
-      "£59.99, sold by OMO MAISON, dispatched by Amazon, checked 2 Dec 2026",
+      "£55.85 (list £69.99), sold by OMO MAISON, dispatched by Amazon, checked 4 Dec 2026",
     ],
     alNote:
       "This is the UK ISO board on the card. US-layout 75% boards are a different listing. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.omoton75,
     ...lifestylePhoto(
       "omoton-75-iso-uk-keyboard",
@@ -295,11 +305,11 @@ export const catalog: Product[] = [
     slug: "samsung-t7-ssd-2tb",
     name: "Samsung T7 Portable SSD 2TB",
     amazonPick: true,
-    price: 288,
+    price: 285.99,
     category: "Storage",
     tagline: "Portable 2TB SSD. USB 3.0. Indigo blue.",
     description:
-      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. £288.00 (RRP £457.89). Approx. UK price is a snapshot from 2 Dec 2026 — Amazon’s live checkout may differ.",
+      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. £285.99 (RRP £457.89). Approx. UK price is a snapshot from 4 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "2 TB portable SSD · indigo blue · 2.5-inch form factor",
       "USB 3.0 interface (listing overview) · USB connectivity",
@@ -324,21 +334,21 @@ export const catalog: Product[] = [
     slug: "belkin-5000-magnetic-power-bank",
     name: "Belkin 5000mAh Magnetic Wireless Power Bank",
     amazonPick: true,
-    price: 27.99,
+    price: 34.99,
     category: "Power",
     tagline: "5,000 mAh MagSafe-compatible puck. 7.5W wireless. Kickstand.",
     description:
-      "Belkin 5000mAh Magnetic Wireless Power Bank, MagSafe-compatible, black. 7.5W wireless output, 10W input, USB-C, fold-out kickstand, pass-through charging. 5,000 mAh is about 18.5Wh at 3.7V (5,000 × 3.7 ÷ 1000), under the 100Wh cabin line. In stock at £27.99 (was £39.99, 30% off), sold and dispatched by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_23_NOV,
+      "Belkin 5000mAh Magnetic Wireless Power Bank, MagSafe-compatible, black. 7.5W wireless output, 10W input, USB-C, fold-out kickstand, pass-through charging. 5,000 mAh is about 18.5Wh at 3.7V (5,000 × 3.7 ÷ 1000), under the 100Wh cabin line. In stock at £34.99 (list £39.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "5,000 mAh · about 18.5Wh at 3.7V",
       "MagSafe-compatible wireless 7.5W · 10W input · USB-C",
       "Fold-out kickstand · pass-through charging · black",
-      "£27.99 (was £39.99, 30% off), in stock, sold and dispatched by Amazon, checked 23 Nov 2026",
+      "£34.99 (list £39.99), in stock, sold by Amazon, checked 4 Dec 2026",
     ],
     alNote:
-      "Airline-safe capacity if you use the 3.7V sum: about 18.5Wh. Magnetic phones only for the snap. £27.99 (was £39.99, 30% off), in stock, sold and dispatched by Amazon. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_23_NOV,
+      "Airline-safe capacity if you use the 3.7V sum: about 18.5Wh. Magnetic phones only for the snap. £34.99 (list £39.99), in stock, sold by Amazon. Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.belkin5000,
     ...lifestylePhoto(
       "belkin-5000-magnetic-power-bank",
@@ -417,7 +427,7 @@ export const catalog: Product[] = [
     category: "Audio",
     tagline: "Adaptive ANC earbuds. Up to 98.5% noise reduction. IPX4.",
     description:
-      "Anker Soundcore Liberty 4 NC adaptive noise cancelling wireless earbuds in velvet black. Adaptive ANC 2.0 adjusts to ear canals and the surroundings; the listing says the buds cancel up to 98.5% of noise. 11 mm custom-tuned drivers, Hi-Res wireless audio, and LDAC — the listing says that transfers 3× more data than regular Bluetooth. HearID 2.0 finds a sound profile; the EQ is fully adjustable, or pick from 22 presets. Battery: 10 hours per charge or 50 hours with the case in normal mode; 8 hours / 40 hours with ANC on. Bluetooth 5.3, multipoint, quick pairing with Android, and auto-play and pause on wear. IPX4 water-resistance for light rain or a spill. Six beamforming mics and an AI algorithm for calls. In the box: Liberty 4 NC, charging case (listing says it extends battery life up to 50 hours), pre-installed XS/S/M/L ear tips, and a USB-C charging cable. Listing overview: in-ear, 10 Ohms, 20 kHz, 102 dB, no jack, model A3947. £52.24, AnkerDirect UK. Approx. UK price is a snapshot from 2 Dec 2026 — Amazon’s live checkout may differ.",
+      "Anker Soundcore Liberty 4 NC adaptive noise cancelling wireless earbuds in velvet black. Adaptive ANC 2.0 adjusts to ear canals and the surroundings; the listing says the buds cancel up to 98.5% of noise. 11 mm custom-tuned drivers, Hi-Res wireless audio, and LDAC — the listing says that transfers 3× more data than regular Bluetooth. HearID 2.0 finds a sound profile; the EQ is fully adjustable, or pick from 22 presets. Battery: 10 hours per charge or 50 hours with the case in normal mode; 8 hours / 40 hours with ANC on. Bluetooth 5.3, multipoint, quick pairing with Android, and auto-play and pause on wear. IPX4 water-resistance for light rain or a spill. Six beamforming mics and an AI algorithm for calls. In the box: Liberty 4 NC, charging case (listing says it extends battery life up to 50 hours), pre-installed XS/S/M/L ear tips, and a USB-C charging cable. Listing overview: in-ear, 10 Ohms, 20 kHz, 102 dB, no jack, model A3947. £52.24 Prime member price (standard £74.99, list £79.99), AnkerDirect UK. Approx. UK price is a snapshot from 4 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "Adaptive ANC 2.0 · listing says up to 98.5% noise reduction",
       "11 mm drivers · Hi-Res wireless · LDAC",
@@ -478,18 +488,18 @@ export const catalog: Product[] = [
     category: "Power",
     tagline: "100W GaN, 3 ports, smart display, foldable plug.",
     description:
-      "Anker 100W USB C Charger, 3-port GaN, smart display, touch control. USB-C cable included. 100W max, 2× USB-C + 1 USB-A, foldable plug 69×55×34 mm, 95W+5W mode, 18-month warranty, dark grey. £44.99 · list £59.89. In stock, AnkerDirect UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "Anker 100W USB C Charger, 3-port GaN, smart display, touch control. USB-C cable included. 100W max, 2× USB-C + 1 USB-A, foldable plug 69×55×34 mm, 95W+5W mode, 18-month warranty, dark grey. £44.99 Prime member price (standard £59.89). In stock, AnkerDirect UK. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "100W max · 2× USB-C + 1 USB-A",
       "Smart display · touch control · USB-C cable included",
       "Foldable plug 69×55×34 mm · 95W+5W mode · dark grey",
       "18-month warranty · AnkerDirect UK",
-      "£44.99 · list £59.89, in stock, checked 2 Dec 2026",
+      "£44.99 Prime member price (standard £59.89), in stock, checked 4 Dec 2026",
     ],
     alNote:
-      "One socket, three ports, a display. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "One socket, three ports, a display. Amazon UK affiliate pick. Al does not dropship it. £44.99 Prime member price (standard £59.89), in stock. " +
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.anker100w,
     ...lifestylePhoto(
       "anker-100w-gan-charger",
@@ -596,18 +606,18 @@ export const catalog: Product[] = [
     category: "Desk",
     tagline: "16.1 inch FHD 144Hz. Matte. 2× USB-C + mini HDMI.",
     description:
-      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £99.99, ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £99.99 Prime member price (standard £129.99), ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "16.1 in FHD 1920×1080 · 144 Hz · Z1FC",
       "106% sRGB · HDR · matte · black",
       "2× USB-C + mini HDMI · dual speakers",
       "ARZOPA Official Store",
-      "£99.99, ARZOPA Official Store, in stock, checked 2 Dec 2026",
+      "£99.99 Prime member price (standard £129.99), ARZOPA Official Store, in stock, checked 4 Dec 2026",
     ],
     alNote:
-      "A backpack panel, not a desktop. Your USB-C port has to do video. Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "A backpack panel, not a desktop. Your USB-C port has to do video. Amazon UK affiliate pick. Al does not dropship it. £99.99 Prime member price (standard £129.99), in stock. " +
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.arzopaZ1fc,
     ...lifestylePhoto(
       "arzopa-z1fc-portable-monitor",
@@ -622,21 +632,21 @@ export const catalog: Product[] = [
     slug: "logitech-c920s-webcam",
     name: "Logitech C920S HD Pro Webcam",
     amazonPick: true,
-    price: 49.99,
+    price: 37.99,
     category: "Desk",
     tagline: "1080p/30fps webcam. Privacy shutter. Dual stereo mics.",
     description:
-      "Logitech C920S HD Pro Webcam, Full HD 1080p/30fps. Built-in privacy shutter, dual stereo mics, autofocus, black. It is a webcam, not a cover or clip. In stock at £49.99 (RRP £84.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "Logitech C920S HD Pro Webcam, Full HD 1080p/30fps. Built-in privacy shutter, dual stereo mics, autofocus, black. It is a webcam, not a cover or clip. In stock at £37.99 (RRP £84.99), sold by Amazon. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "Logitech C920S HD Pro · 1080p/30fps webcam",
       "Built-in privacy shutter · dual stereo mics · autofocus",
       "Black · sold by Amazon",
-      "£49.99 (RRP £84.99), in stock, sold by Amazon, checked 2 Dec 2026",
+      "£37.99 (RRP £84.99), in stock, sold by Amazon, checked 4 Dec 2026",
     ],
     alNote:
       "A webcam. Close the shutter when you leave. Amazon UK affiliate pick. Al does not dropship Logitech. " +
-      PRICE_CHECKED_2_DEC,
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.c920s,
     ...lifestylePhoto(
       "logitech-c920s-webcam",
@@ -654,17 +664,17 @@ export const catalog: Product[] = [
     category: "Power",
     tagline: "70W GaN world adapter. UK/EU/AU/US. Black.",
     description:
-      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026). This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "MOMAX Universal Travel Adapter 70W GaN, UK/EU/AU/US. Also listed for JP/CN sockets. 150+ countries. 7.7×5.5×5.3 cm, black. No longer listed on Amazon UK (checked 4 Dec 2026). This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "70W GaN · UK / EU / AU / US sockets (+JP/CN listed)",
       "150+ countries · 7.7×5.5×5.3 cm · black",
       "MOMAX GLOBAL",
-      "Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026)",
+      "No longer listed on Amazon UK (checked 4 Dec 2026)",
     ],
     alNote:
-      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. Check price on Amazon — currently unavailable on Amazon UK (checked 2 Dec 2026). " +
-      PRICE_CHECKED_2_DEC,
+      "The UK-plug bricks cover a UK socket. This one covers the socket in the other country. Amazon UK affiliate pick. Al does not dropship it. No longer listed on Amazon UK (checked 4 Dec 2026). " +
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.momax70w,
     ...lifestylePhoto(
       "momax-70w-travel-adapter",
@@ -672,7 +682,6 @@ export const catalog: Product[] = [
     ),
     brand: "MOMAX",
     asin: AMAZON_PICK_ASINS.worldBrick70,
-    affiliateUrl: affiliateProduct(AMAZON_PICK_ASINS.worldBrick70),
     affiliateLabel: "Amazon UK",
   },
   {
@@ -705,22 +714,22 @@ export const catalog: Product[] = [
     slug: "logitech-mx-keys-mini",
     name: "Logitech MX Keys Mini for Mac",
     amazonPick: true,
-    price: 76.39,
+    price: 76.38,
     category: "Desk",
     tagline: "Mac version with UK (QWERTY UK) layout. Pale Grey. Compact, backlit Bluetooth.",
     description:
-      "Logitech MX Keys Mini for Mac Minimalist Wireless Keyboard, Pale Grey, QWERTY UK English. Mac version with UK (QWERTY UK) layout. Compact, Bluetooth, smart backlit keys, USB-C, Easy-Switch, 29.6×13.2×2.1 cm. Model 920-010525. It also works with Windows, but the modifier-key legends are Mac (Command, Option). It is a keyboard, not a desk mat. In stock at £76.39 (RRP £84.99), sold by LBM Direct Limited. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_2_DEC,
+      "Logitech MX Keys Mini for Mac Minimalist Wireless Keyboard, Pale Grey, QWERTY UK English. Mac version with UK (QWERTY UK) layout. Compact, Bluetooth, smart backlit keys, USB-C, Easy-Switch, 29.6×13.2×2.1 cm. Model 920-010525. It also works with Windows, but the modifier-key legends are Mac (Command, Option). It is a keyboard, not a desk mat. In stock at £76.38 (list £84.99), sold by LBM Direct Limited. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_4_DEC,
     details: [
       "MX Keys Mini for Mac · Pale Grey · UK (QWERTY UK) layout",
       "Bluetooth · smart backlit keys · USB-C · Easy-Switch",
       "Works with Windows; Mac modifier-key legends (Command, Option)",
       "29.6×13.2×2.1 cm · model 920-010525 · sold by LBM Direct Limited",
-      "£76.39 (RRP £84.99), in stock, sold by LBM Direct Limited, checked 2 Dec 2026",
+      "£76.38 (list £84.99), in stock, sold by LBM Direct Limited, checked 4 Dec 2026",
     ],
     alNote:
       "Mac version with UK (QWERTY UK) layout, Pale Grey. It also works with Windows, but the modifier keys are labelled for Mac. Amazon UK affiliate pick. Al does not dropship Logitech. " +
-      PRICE_CHECKED_2_DEC,
+      PRICE_CHECKED_4_DEC,
     image: AMAZON_PRODUCT_IMAGES.mxKeysMini,
     ...lifestylePhoto(
       "logitech-mx-keys-mini",
@@ -906,6 +915,10 @@ export const catalogDigest = catalog
       p.price == null
         ? `${formatProductPrice(p)}. Amazon UK affiliate pick. Delivery is Amazon's. Live Amazon checkout may differ`
         : `${formatProductPrice(p)} approx. Amazon UK affiliate pick. Delivery is Amazon's. Live Amazon checkout may differ`;
-    return `${p.slug} | ${p.name} | ${p.category} | ${p.tagline} | ${channel} | affiliate ${p.affiliateLabel}: ${p.affiliateUrl}`;
+    const affiliate =
+      p.affiliateUrl != null
+        ? `affiliate ${p.affiliateLabel}: ${p.affiliateUrl}`
+        : `affiliate ${p.affiliateLabel} listing not live`;
+    return `${p.slug} | ${p.name} | ${p.category} | ${p.tagline} | ${channel} | ${affiliate}`;
   })
   .join("\n");

@@ -3,7 +3,7 @@ import { AffiliateLink } from "@/components/affiliate-link";
 import { GuideArticle } from "@/components/guide-article";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { getProduct } from "@/lib/catalog";
+import { getProduct, hasAmazonBuyLink } from "@/lib/catalog";
 import {
   getGuide,
   GUIDE_SLUG_REDIRECTS,
@@ -87,7 +87,7 @@ function GuidePage() {
           <div className="mt-10">
             <GuideArticle guide={guide} />
           </div>
-          {affiliate ? (
+          {affiliate && hasAmazonBuyLink(affiliate) ? (
             <div className="mt-10 rounded-2xl bg-cream p-5 shadow-[var(--shadow-border)]">
               <p className="text-xs font-medium tracking-widest text-clay uppercase">
                 Amazon UK · sponsored

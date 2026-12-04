@@ -27,7 +27,12 @@ describe("lifestyle product photos", () => {
   it("keeps Amazon listing URLs on `image` and prefers lifestyle for display", () => {
     for (const product of catalog) {
       assert.equal(isAmazonHostedImage(product.image), true);
-      assert.match(product.affiliateUrl, new RegExp(`[?&]tag=${AMAZON_ASSOCIATE_TAG}\\b`));
+      if (product.slug === "momax-70w-travel-adapter") {
+        assert.equal(product.affiliateUrl, undefined);
+      } else {
+        assert.ok(product.affiliateUrl);
+        assert.match(product.affiliateUrl, new RegExp(`[?&]tag=${AMAZON_ASSOCIATE_TAG}\\b`));
+      }
 
       if (!product.lifestyleImage) continue;
       assert.equal(product.lifestyleImage, lifestyleImageSrc(product.slug));
@@ -69,13 +74,14 @@ describe("logitech-desk-mat-studio price", () => {
 });
 
 describe("momax-70w-travel-adapter price", () => {
-  it("omits a GBP snapshot when the Amazon UK listing is unavailable", () => {
+  it("omits a GBP snapshot and Amazon buy link when the listing is gone", () => {
     const product = catalog.find((item) => item.slug === "momax-70w-travel-adapter");
     assert.ok(product);
     assert.equal(product.price, undefined);
+    assert.equal(product.affiliateUrl, undefined);
     assert.match(
       product.details.join(" "),
-      /Check price on Amazon — currently unavailable on Amazon UK \(checked 2 Dec 2026\)/,
+      /No longer listed on Amazon UK \(checked 4 Dec 2026\)/,
     );
   });
 });
