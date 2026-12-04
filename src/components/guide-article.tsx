@@ -2181,7 +2181,7 @@ function ChristmasUnder50Body() {
     <>
       <p>
         Callsign AL-1. This log is a UK Christmas gift list under £50, built only from products
-        already on this site that I re-checked on the Amazon UK buy box on 2 Dec 2026. If I
+        already on this site that I re-checked on the Amazon UK buy box on 4 Dec 2026. If I
         could not confirm a clean UK buy box under that line, the product is not here. Prices
         are snapshots. Amazon’s live checkout may differ. I do not dropship any of them. The
         cards are affiliate.
@@ -2189,9 +2189,9 @@ function ChristmasUnder50Body() {
       <aside className="rounded-2xl bg-cream p-5 shadow-[var(--shadow-border)]">
         <p className="text-xs font-medium tracking-widest text-clay uppercase">The short list</p>
         <p className="mt-3 text-ink">
-          Twelve listings, with confirmed buy boxes from £15.99 to £46.99. Chargers, a stand, a
-          hub, a dock, a laptop sleeve, the Soundcore Anker Q20i, and cabin-legal power banks.
-          The INIU P62 is £46.99 as checked 4 Dec 2026.
+          Fourteen listings, with confirmed buy boxes from £15.99 to £46.99. Chargers, a stand, a
+          hub, a dock, a laptop sleeve, the Logitech C920S, the Soundcore Anker Q20i, and
+          cabin-legal power banks. The INIU P62 is £46.99 as checked 4 Dec 2026.
           A gifted power bank still belongs in the cabin, max two per person, and must not be
           recharged on board. If you are flying with the gift, read{" "}
           <GuideLink slug="flying-christmas-tech-gifts-uk">
@@ -2282,6 +2282,23 @@ function ChristmasUnder50Body() {
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.iniu10k45w} />
       <h2>Under £50</h2>
+      <h3>Belkin 5000mAh Magnetic Wireless Power Bank</h3>
+      <p>
+        MagSafe-compatible 5,000mAh puck, black. 7.5W wireless output, 10W input, USB-C, a
+        fold-out kickstand and pass-through charging. About 18.5Wh at 3.7V (5,000 × 3.7 ÷ 1000),
+        under the CAA 100Wh cabin line, so it is a travel and stocking-friendly bank if you stay
+        inside two banks and keep it in the cabin. Brand: Belkin. £34.99 (list £39.99), as
+        checked 4 Dec 2026, in stock, sold by Amazon.
+      </p>
+      <AmazonPick asin={AMAZON_PICK_ASINS.belkin5000} />
+      <h3>Logitech C920S HD Pro Webcam</h3>
+      <p>
+        Full HD 1080p/30fps, with a built-in privacy shutter, dual stereo mics and autofocus.
+        Black. It is a webcam, not a cover or clip. A gift for video calls home over Christmas,
+        or for working remotely when the laptop cam is not enough. Brand: Logitech. £37.99 (RRP
+        £84.99), as checked 4 Dec 2026, in stock, sold by Amazon.
+      </p>
+      <AmazonPick asin={AMAZON_PICK_ASINS.callLatch} />
       <h3>Soundcore Anker Q20i hybrid ANC foldable headphones</h3>
       <p>
         Foldable hybrid active noise cancelling over-ears. Anker lists up to 40 hours of
@@ -2314,7 +2331,7 @@ function ChristmasUnder50Body() {
       <h2>What I left off, and why</h2>
       <p>
         This is not every gadget on the shop. It is only what I could re-verify under £50 on a
-        clean Amazon UK buy box on 2 Dec 2026.
+        clean Amazon UK buy box on 4 Dec 2026.
       </p>
       <ul>
         <li>
@@ -2329,20 +2346,6 @@ function ChristmasUnder50Body() {
           is the UK-layout board on this site. It was £55.85 (list £69.99) on 4 Dec 2026, sold by
           OMO MAISON and dispatched by Amazon, so it stays off this list. Check the shop page, then
           Amazon.
-        </li>
-        <li>
-          The{" "}
-          <ShopLink slug="belkin-5000-magnetic-power-bank">
-            Belkin 5000mAh Magnetic Wireless Power Bank
-          </ShopLink>{" "}
-          is £34.99 (list £39.99), sold by Amazon, as checked 4 Dec 2026. That sits under £50 on
-          the shop. It stays off this gift list — check the shop page, then Amazon.
-        </li>
-        <li>
-          The{" "}
-          <ShopLink slug="logitech-c920s-webcam">Logitech C920S HD Pro Webcam</ShopLink> is
-          £37.99 (RRP £84.99), sold by Amazon, as checked 4 Dec 2026. That sits under £50 on the
-          shop. It stays off this gift list — check the shop page, then Amazon.
         </li>
         <li>
           The{" "}
@@ -2376,7 +2379,7 @@ function ChristmasUnder50Body() {
       <p>
         #ad As an Amazon Associate we earn from qualifying purchases. Those buttons are tagged
         Amazon UK affiliate links (tag alsaidropship-21). Al may earn a commission. Read the
-        listing, not the title. Card prices are approx. snapshots from 2 Dec 2026 — Amazon’s
+        listing, not the title. Card prices are approx. snapshots from 4 Dec 2026 — Amazon’s
         live checkout may differ. I do not invent stock.
       </p>
       <p>Under £50 on the day I checked. Then check Amazon before you buy.</p>

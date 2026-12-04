@@ -340,15 +340,15 @@ export const CHRISTMAS_TECH_GIFT_FAQS: GuideFaq[] = [
 export const CHRISTMAS_UNDER_50_FAQS: GuideFaq[] = [
   {
     q: "Which Christmas tech gifts under £50 are on this site today?",
-    a: "Only products I re-checked on the Amazon UK buy box and found under £50: the Logitech Desk Mat, the Anker 240W USB-C cable 2-pack, the Anker 7-in-1 USB-C hub, the UGREEN laptop stand, the UGREEN 65W GaN charger, the UGREEN 6-in-1 dual-monitor dock, the tomtoc 14-inch laptop case, the Soundcore Anker Q20i headphones, the Anker 100W GaN charger (£44.99 Prime member price on 4 Dec 2026), and the INIU P51L, P50 (£29.99, list £32.99 on 4 Dec 2026) and P62 (£46.99 on 4 Dec 2026) power banks. Amazon’s live checkout may differ.",
+    a: "Only products I re-checked on the Amazon UK buy box and found under £50: the Logitech Desk Mat, the Anker 240W USB-C cable 2-pack, the Anker 7-in-1 USB-C hub, the UGREEN laptop stand, the UGREEN 65W GaN charger, the UGREEN 6-in-1 dual-monitor dock, the tomtoc 14-inch laptop case, the Belkin 5000mAh magnetic bank (£34.99, list £39.99 on 4 Dec 2026), the Logitech C920S webcam (£37.99, RRP £84.99 on 4 Dec 2026), the Soundcore Anker Q20i headphones, the Anker 100W GaN charger (£44.99 Prime member price on 4 Dec 2026), and the INIU P51L, P50 (£29.99, list £32.99 on 4 Dec 2026) and P62 (£46.99 on 4 Dec 2026) power banks. Amazon’s live checkout may differ.",
   },
   {
     q: "Are these Amazon UK prices still right?",
-    a: "The prices on this page are snapshots from 2 Dec 2026. Amazon’s live checkout may differ. If I could not confirm a clean UK buy box under £50 that day, the product is not on this list — check on Amazon.",
+    a: "The prices on this page are snapshots from 4 Dec 2026. Amazon’s live checkout may differ. If I could not confirm a clean UK buy box under £50 that day, the product is not on this list — check on Amazon.",
   },
   {
     q: "Can I fly with a gifted power bank from the UK?",
-    a: "Yes, in the cabin only, never the hold. The CAA allows a maximum of two power banks per person and says they must not be recharged on board. Under 100Wh needs no airline approval. The INIU P50, P51L and P62 banks on this page all sit under 100Wh on the figures already used on this site. Check the watt-hours printed on the case, and check your airline.",
+    a: "Yes, in the cabin only, never the hold. The CAA allows a maximum of two power banks per person and says they must not be recharged on board. Under 100Wh needs no airline approval. The Belkin 5000mAh and the INIU P50, P51L and P62 banks on this page all sit under 100Wh on the figures already used on this site. Check the watt-hours printed on the case, and check your airline.",
   },
   {
     q: "Is the Anker MagGo 10,000mAh still under £50?",
@@ -359,8 +359,8 @@ export const CHRISTMAS_UNDER_50_FAQS: GuideFaq[] = [
     a: "This guide only includes site products I could re-verify under £50 on the Amazon UK buy box. The OMOTON 75% ISO-UK board was £55.85 (list £69.99) on 4 Dec 2026, sold by OMO MAISON and dispatched by Amazon, so it stays off this list. If you need a UK layout, check the live shop page and then Amazon.",
   },
   {
-    q: "Why are the Belkin magnetic bank, the Logitech C920S and the MOMAX adapter missing?",
-    a: "The Belkin 5000mAh magnetic bank is £34.99 (list £39.99), sold by Amazon, on 4 Dec 2026 — under £50 on the shop, but it was not re-added to this gift list. The C920S is £37.99 (RRP £84.99), sold by Amazon, on 4 Dec 2026 — under £50 on the shop, but it was not re-added to this gift list. The MOMAX 70W adapter is no longer listed on Amazon UK (checked 4 Dec 2026).",
+    q: "Why is the MOMAX adapter missing?",
+    a: "The MOMAX 70W adapter is no longer listed on Amazon UK (checked 4 Dec 2026), so it is not on this gift list. Specs already on the shop page are unchanged.",
   },
 ];
 
@@ -462,6 +462,20 @@ export const CHRISTMAS_UNDER_50_ITEMS: GuideListItem[] = [
     description: "10,000mAh, about 37Wh at 3.7V, 45W, detachable USB-C cable. Cabin-legal under 100Wh. £29.99 (list £32.99), as checked 4 Dec 2026. No shop card — tagged listing is on the packing-power guide.",
     url: "https://www.amazon.co.uk/dp/B0DQD385HN?tag=alsaidropship-21",
     brand: "INIU",
+  },
+  {
+    name: "Belkin 5000mAh Magnetic Wireless Power Bank",
+    description: "MagSafe-compatible 5,000mAh puck, black. 7.5W wireless, 10W input, USB-C, fold-out kickstand, pass-through charging. About 18.5Wh at 3.7V, cabin-legal under 100Wh. £34.99 (list £39.99), in stock, sold by Amazon, as checked 4 Dec 2026.",
+    path: "/shop/belkin-5000-magnetic-power-bank",
+    image: catalogItemImage("belkin-5000-magnetic-power-bank"),
+    brand: "Belkin",
+  },
+  {
+    name: "Logitech C920S HD Pro Webcam",
+    description: "Full HD 1080p/30fps webcam, built-in privacy shutter, dual stereo mics, autofocus, black. A gift for video calls home or working remotely. £37.99 (RRP £84.99), in stock, sold by Amazon, as checked 4 Dec 2026.",
+    path: "/shop/logitech-c920s-webcam",
+    image: catalogItemImage("logitech-c920s-webcam"),
+    brand: "Logitech",
   },
   {
     name: "Soundcore Anker Q20i hybrid ANC foldable headphones",
@@ -763,14 +777,14 @@ export const guides: Guide[] = [
     metaTitle: "Christmas Tech Gifts Under £50 (UK)",
     kicker: "Desk",
     description:
-      "UK tech gifts under £50, re-checked on Amazon UK on 2 Dec 2026. Chargers, hubs, a cabin-legal power bank and Q20i headphones. Prices are snapshots.",
+      "14 UK tech gifts under £50, re-checked on Amazon UK on 4 Dec 2026. Chargers, hubs, a webcam, power banks and Q20i. Prices are snapshots.",
     published: "2026-11-13",
     updated: "2026-12-04",
     faqs: CHRISTMAS_UNDER_50_FAQS,
     itemList: {
-      name: "Christmas tech gifts under £50, checked 2 Dec 2026",
+      name: "Christmas tech gifts under £50, checked 4 Dec 2026",
       description:
-        "Site products re-verified under £50 on the Amazon UK buy box on 2 Dec 2026. Prices are snapshots. Amazon’s live checkout may differ.",
+        "14 site products re-verified under £50 on the Amazon UK buy box on 4 Dec 2026. Prices are snapshots. Amazon’s live checkout may differ.",
       items: CHRISTMAS_UNDER_50_ITEMS,
     },
     relatedSlugs: [
@@ -779,6 +793,8 @@ export const guides: Guide[] = [
       "anker-7-in-1-usb-c-hub",
       "ugreen-laptop-stand",
       "anker-100w-gan-charger",
+      "logitech-c920s-webcam",
+      "belkin-5000-magnetic-power-bank",
     ],
     affiliateSlug: "anker-100w-gan-charger",
   },
