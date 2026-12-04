@@ -36,7 +36,7 @@ export function ProductImage({
     />
   );
 
-  if (linked && amazon) {
+  if (linked && amazon && product.affiliateUrl) {
     return (
       <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener" className="block">
         {img}

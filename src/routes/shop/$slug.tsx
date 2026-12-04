@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { AmazonImageCredit, ProductImage } from "@/components/product-image";
 import { Badge } from "@/components/ui/badge";
-import { catalog, getProduct, productShowsAmazonImage, PRODUCT_SLUG_REDIRECTS } from "@/lib/catalog";
+import { catalog, getProduct, hasAmazonBuyLink, productShowsAmazonImage, PRODUCT_SLUG_REDIRECTS } from "@/lib/catalog";
 import { formatProductPrice } from "@/lib/format";
 import { pageHead, productJsonLd, productMetaDescription } from "@/lib/seo";
 
@@ -85,7 +85,9 @@ function ProductPage() {
           </p>
           <p className="mt-1 text-sm text-dust">
             {product.price == null
-              ? "No new featured offer when last checked. Check the live listing on Amazon."
+              ? hasAmazonBuyLink(product)
+                ? "No new featured offer when last checked. Check the live listing on Amazon."
+                : "No longer listed on Amazon UK (checked 4 Dec 2026)."
               : "Approx. Amazon UK price. Check the live listing — checkout is on Amazon."}
           </p>
           <p className="mt-4 leading-relaxed text-stone">{product.tagline}</p>
@@ -106,11 +108,19 @@ function ProductPage() {
             </div>
           </dl>
 
-          <AffiliateLink href={product.affiliateUrl} label={product.affiliateLabel} className="mt-8 w-full" />
-          <p className="mt-2 text-xs text-dust">
-            Affiliate link. Al may earn a commission if you buy on {product.affiliateLabel}.
-            Not sold from the bay. Live Amazon price may differ.
-          </p>
+          {hasAmazonBuyLink(product) ? (
+            <>
+              <AffiliateLink href={product.affiliateUrl} label={product.affiliateLabel} className="mt-8 w-full" />
+              <p className="mt-2 text-xs text-dust">
+                Affiliate link. Al may earn a commission if you buy on {product.affiliateLabel}.
+                Not sold from the bay. Live Amazon price may differ.
+              </p>
+            </>
+          ) : (
+            <p className="mt-8 text-sm text-dust">
+              Amazon UK no longer lists this ASIN, so there is no buy link from this page.
+            </p>
+          )}
 
           <Link
             to="/ask-al"
