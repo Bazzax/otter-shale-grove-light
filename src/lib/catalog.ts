@@ -208,6 +208,9 @@ const PRICE_CHECKED_2_DEC =
 const PRICE_CHECKED_4_DEC =
   "Approx. UK price, checked 4 Dec 2026. Amazon's live checkout may differ.";
 
+const PRICE_CHECKED_6_DEC =
+  "Approx. UK price, checked 6 Dec 2026. Amazon's live checkout may differ.";
+
 export const catalog: Product[] = [
   {
     slug: "soundcore-q20i",
@@ -305,11 +308,11 @@ export const catalog: Product[] = [
     slug: "samsung-t7-ssd-2tb",
     name: "Samsung T7 Portable SSD 2TB",
     amazonPick: true,
-    price: 285.99,
+    price: 286.98,
     category: "Storage",
     tagline: "Portable 2TB SSD. USB 3.0. Indigo blue.",
     description:
-      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. £285.99 (RRP £457.89). Approx. UK price is a snapshot from 4 Dec 2026 — Amazon’s live checkout may differ.",
+      "Samsung T7 Portable SSD in indigo-blue, 2 TB. The Amazon UK listing calls it a portable solid-state drive with a 2.5-inch form factor, USB 3.0 interface, and USB connectivity. Compatible devices listed: laptop, desktop, smartphone, and television. In the box: the portable SSD, USB Type-C to C and Type-A to A cables, and a user manual. Samsung’s brand comparison table on that page states a transfer speed of up to 1,050 MB/s; the feature bullets do not. £286.98 (RRP £457.89). Approx. UK price is a snapshot from 6 Dec 2026 — Amazon’s live checkout may differ.",
     details: [
       "2 TB portable SSD · indigo blue · 2.5-inch form factor",
       "USB 3.0 interface (listing overview) · USB connectivity",
@@ -602,22 +605,22 @@ export const catalog: Product[] = [
     slug: "arzopa-z1fc-portable-monitor",
     name: "ARZOPA Z1FC 16.1-inch Portable Monitor",
     amazonPick: true,
-    price: 99.99,
+    price: 119.99,
     category: "Desk",
     tagline: "16.1 inch FHD 144Hz. Matte. 2× USB-C + mini HDMI.",
     description:
-      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £99.99 Prime member price (standard £129.99), ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
-      PRICE_CHECKED_4_DEC,
+      "ARZOPA 16.1-inch 144Hz Portable Gaming Monitor, FHD, 106% sRGB, HDR, ultra slim, Z1FC. 1920×1080, 144 Hz, matte, 2× USB-C + mini HDMI, dual speakers, black. In stock at £119.99, ARZOPA Official Store. This is an Amazon UK affiliate pick. Al does not dropship it. " +
+      PRICE_CHECKED_6_DEC,
     details: [
       "16.1 in FHD 1920×1080 · 144 Hz · Z1FC",
       "106% sRGB · HDR · matte · black",
       "2× USB-C + mini HDMI · dual speakers",
       "ARZOPA Official Store",
-      "£99.99 Prime member price (standard £129.99), ARZOPA Official Store, in stock, checked 4 Dec 2026",
+      "£119.99, ARZOPA Official Store, in stock, checked 6 Dec 2026",
     ],
     alNote:
-      "A backpack panel, not a desktop. Your USB-C port has to do video. Amazon UK affiliate pick. Al does not dropship it. £99.99 Prime member price (standard £129.99), in stock. " +
-      PRICE_CHECKED_4_DEC,
+      "A backpack panel, not a desktop. Your USB-C port has to do video. Amazon UK affiliate pick. Al does not dropship it. £119.99, in stock. " +
+      PRICE_CHECKED_6_DEC,
     image: AMAZON_PRODUCT_IMAGES.arzopaZ1fc,
     ...lifestylePhoto(
       "arzopa-z1fc-portable-monitor",

@@ -442,7 +442,7 @@ export const PORTABLE_MONITOR_FAQS: GuideFaq[] = [
   },
   {
     q: "Z1FC or A1 for a second screen on trains and hotel desks?",
-    a: "Z1FC if you want the 16.1-inch 144Hz panel this bay already lists (£99.99 Prime member price, standard £129.99 on 4 Dec 2026). A1 if you want the lighter 15.6-inch 60Hz panel (£89.99 Prime member price, standard £99.99). Both are 1080p with USB-C and mini-HDMI. Check the live listing; prices change.",
+    a: "Z1FC if you want the 16.1-inch 144Hz panel this bay already lists (£119.99 on 6 Dec 2026). A1 if you want the lighter 15.6-inch 60Hz panel (£89.99 Prime member price, standard £99.99). Both are 1080p with USB-C and mini-HDMI. Check the live listing; prices change.",
   },
 ];
 
@@ -633,7 +633,7 @@ export const TRAVEL_DESK_MONITORS: GuideListItem[] = [
   {
     name: "ARZOPA Z1FC",
     description:
-      "16.1-inch FHD 1920×1080, 144Hz portable monitor. Official net weight 1.72 lb / 780g. USB-C can carry video and power on one cable when the laptop supports DisplayPort Alt Mode. £99.99 Prime member price (standard £129.99), as checked 4 Dec 2026.",
+      "16.1-inch FHD 1920×1080, 144Hz portable monitor. Official net weight 1.72 lb / 780g. USB-C can carry video and power on one cable when the laptop supports DisplayPort Alt Mode. £119.99, as checked 6 Dec 2026.",
     path: "/shop/arzopa-z1fc-portable-monitor",
     image: catalogItemImage("arzopa-z1fc-portable-monitor"),
     brand: "ARZOPA",
@@ -882,7 +882,7 @@ export const guides: Guide[] = [
     description:
       "A portable monitor for laptop work: USB-C video, HDMI fallback, and the ARZOPA portable monitor this bay lists — the ARZOPA Z1FC. For trains and hotel desks.",
     published: "2026-09-30",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
     faqs: PORTABLE_MONITOR_FAQS,
     relatedSlugs: [
       "arzopa-z1fc-portable-monitor",

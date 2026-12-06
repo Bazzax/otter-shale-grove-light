@@ -86,3 +86,26 @@ describe("momax-70w-travel-adapter price", () => {
   });
 });
 
+describe("arzopa-z1fc-portable-monitor price", () => {
+  it("keeps the 6 Dec 2026 Amazon UK snapshot without Prime wording", () => {
+    const product = catalog.find((item) => item.slug === "arzopa-z1fc-portable-monitor");
+    assert.ok(product);
+    assert.equal(product.price, 119.99);
+    const copy = [product.description, product.alNote, ...product.details].join(" ");
+    assert.match(copy, /£119\.99/);
+    assert.match(copy, /checked 6 Dec 2026/);
+    assert.doesNotMatch(copy, /Prime member/);
+    assert.doesNotMatch(copy, /standard £129\.99/);
+  });
+});
+
+describe("samsung-t7-ssd-2tb price", () => {
+  it("keeps the 6 Dec 2026 Amazon UK snapshot", () => {
+    const product = catalog.find((item) => item.slug === "samsung-t7-ssd-2tb");
+    assert.ok(product);
+    assert.equal(product.price, 286.98);
+    assert.match(product.description, /£286\.98 \(RRP £457\.89\)/);
+    assert.match(product.description, /6 Dec 2026/);
+  });
+});
+
