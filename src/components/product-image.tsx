@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { AmazonOutboundLink } from "@/components/amazon-outbound-link";
+import type { AffiliatePlacement } from "@/lib/affiliate-click";
 import {
   isAmazonHostedImage,
   LIFESTYLE_IMAGE_SIZE,
@@ -14,6 +16,7 @@ export function ProductImage({
   className,
   linked = true,
   priority = false,
+  affiliatePlacement = "shop-image",
 }: {
   product: Product;
   alt: string;
@@ -21,6 +24,7 @@ export function ProductImage({
   linked?: boolean;
   /** Skip lazy-load when the image is above the fold. */
   priority?: boolean;
+  affiliatePlacement?: AffiliatePlacement;
 }) {
   const src = productDisplaySrc(product);
   const amazon = isAmazonHostedImage(src);
@@ -38,9 +42,16 @@ export function ProductImage({
 
   if (linked && amazon && product.affiliateUrl) {
     return (
-      <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener" className="block">
+      <AmazonOutboundLink
+        href={product.affiliateUrl}
+        placement={affiliatePlacement}
+        asin={product.asin}
+        product={product.slug}
+        rel="sponsored noopener"
+        className="block"
+      >
         {img}
-      </a>
+      </AmazonOutboundLink>
     );
   }
 

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ProductImage } from "@/components/product-image";
 import { Badge } from "@/components/ui/badge";
+import type { AffiliatePlacement } from "@/lib/affiliate-click";
 import { isAmazonPick, type Product } from "@/lib/catalog";
 import { formatProductPrice } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -8,9 +9,11 @@ import { cn } from "@/lib/utils";
 export function ProductCard({
   product,
   size = "md",
+  affiliatePlacement = "shop-image",
 }: {
   product: Product;
   size?: "md" | "lg";
+  affiliatePlacement?: Extract<AffiliatePlacement, "shop-image" | "guide-image">;
 }) {
   const imgClass = cn(
     "w-full outline outline-1 -outline-offset-1 outline-ink/10 transition-transform duration-300 ease-out group-hover:scale-[1.04]",
@@ -26,7 +29,12 @@ export function ProductCard({
       )}
     >
       <div className="relative overflow-hidden rounded-xl bg-paper">
-        <ProductImage product={product} alt={alt} className={imgClass} />
+        <ProductImage
+          product={product}
+          alt={alt}
+          className={imgClass}
+          affiliatePlacement={affiliatePlacement}
+        />
         {product.featured ? (
           <Badge variant="clay" className="absolute top-3 left-3">
             Priority cargo

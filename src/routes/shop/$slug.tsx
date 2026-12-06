@@ -110,7 +110,14 @@ function ProductPage() {
 
           {hasAmazonBuyLink(product) ? (
             <>
-              <AffiliateLink href={product.affiliateUrl} label={product.affiliateLabel} className="mt-8 w-full" />
+              <AffiliateLink
+                href={product.affiliateUrl}
+                label={product.affiliateLabel}
+                placement="shop-buy"
+                asin={product.asin}
+                product={product.slug}
+                className="mt-8 w-full"
+              />
               <p className="mt-2 text-xs text-dust">
                 Affiliate link. Al may earn a commission if you buy on {product.affiliateLabel}.
                 Not sold from the bay. Live Amazon price may differ.

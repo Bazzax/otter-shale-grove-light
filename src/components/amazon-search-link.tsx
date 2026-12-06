@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { AmazonOutboundLink } from "@/components/amazon-outbound-link";
 import { buttonVariants } from "@/components/ui/button";
 import { affiliateSearch } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
@@ -19,9 +20,10 @@ export function AmazonSearchLink({
 
   if (variant === "chip") {
     return (
-      <a
+      <AmazonOutboundLink
         href={href}
-        target="_blank"
+        placement="ask-al-search"
+        product={query}
         rel={AMAZON_SEARCH_REL}
         className={cn(
           "inline-flex h-11 items-center gap-2 rounded-full bg-cream px-4 text-sm text-ink shadow-[var(--shadow-border)] transition-colors duration-150 hover:bg-clay hover:text-paper hover:shadow-none",
@@ -30,19 +32,20 @@ export function AmazonSearchLink({
       >
         {label}
         <ExternalLink className="size-3.5" aria-hidden />
-      </a>
+      </AmazonOutboundLink>
     );
   }
 
   return (
-    <a
+    <AmazonOutboundLink
       href={href}
-      target="_blank"
+      placement="ask-al-search"
+      product={query}
       rel={AMAZON_SEARCH_REL}
       className={cn(buttonVariants({ size: "lg" }), "min-h-12 w-full sm:w-auto", className)}
     >
       {label}
       <ExternalLink aria-hidden />
-    </a>
+    </AmazonOutboundLink>
   );
 }
