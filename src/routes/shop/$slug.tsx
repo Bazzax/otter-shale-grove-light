@@ -92,6 +92,19 @@ function ProductPage() {
           </p>
           <p className="mt-4 leading-relaxed text-stone">{product.tagline}</p>
           <p className="mt-4 leading-relaxed text-stone">{product.description}</p>
+          {product.slug === "logitech-c920s-webcam" ? (
+            <p className="mt-4 leading-relaxed text-stone">
+              Field notes:{" "}
+              <Link
+                to="/guides/$slug"
+                params={{ slug: "webcam-for-video-calls" }}
+                className="text-clay hover:text-clay-dark"
+              >
+                how to pick a webcam that doesn't ruin the call
+              </Link>
+              .
+            </p>
+          ) : null}
 
           <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
             <div>

@@ -299,6 +299,52 @@ export const ONBOARD_POWER_BANK_FAQS: GuideFaq[] = [
     q: "Does this apply to MagSafe or wireless power banks?",
     a: "Yes. Any power bank counts. Magnetic or wireless does not change the CAA rules or the airline bans on use and recharge.",
   },
+  {
+    q: "Can I use a power bank on British Airways?",
+    a: "BA does not say whether you may charge a device from a power bank, so the CAA “should not” applies. You may take up to two power banks per person. They must not exceed 100Wh, must display a capacity rating, and must not be recharged from seat power — seat power is for PEDs, not power banks. Stow in the seat pocket or a bag under the seat in front.",
+  },
+  {
+    q: "Can I use a power bank on Ryanair?",
+    a: "Ryanair allows charging a device from a power bank except during taxi, take-off and landing, or when the crew say otherwise. You may take two power banks, max 100Wh. Never recharge the bank itself, at any time. Stow it on you or in the under-seat bag, never overhead.",
+  },
+  {
+    q: "Can I use a power bank on Jet2?",
+    a: "No. Jet2 says power banks are not to charge or power any device when onboard, and not to be charged whilst onboard. Max two per person, each ≤160Wh, with automatic operator approval above 100Wh. Banks without a clear Wh rating are forbidden. Stow under the seat, not in the overhead locker.",
+  },
+  {
+    q: "Can I use a power bank on Virgin Atlantic?",
+    a: "No. Virgin Atlantic says power banks cannot be used onboard to charge devices and cannot be plugged in to the onboard power supply. Maximum of two power banks. Stow in an accessible location, not in the overhead lockers. The same use ban is printed on the ≤100Wh row and the 100–160Wh (approval) row.",
+  },
+];
+
+export const POWER_BANK_LUGGAGE_FAQS: GuideFaq[] = [
+  {
+    q: "Can you take a power bank in hand luggage?",
+    a: "Yes. A power bank goes in hand luggage, not the hold. The CAA says it must be carried in carry-on baggage. Maximum of two power banks per person.",
+  },
+  {
+    q: "Can I bring a battery bank in a carry-on?",
+    a: "Yes. The CAA says power banks must be carried in carry-on baggage. Never pack them in the hold. Maximum of two per person.",
+  },
+  {
+    q: "Can you bring a portable charger on a plane?",
+    a: "Yes — in hand luggage, not the hold. Power banks up to 100Wh (lithium ion) are allowed without operator approval. Greater than 100Wh but not exceeding 160Wh requires approval from the operator. Over 160Wh is not allowed in passenger baggage.",
+  },
+  {
+    q: "What is the maximum size power bank for a plane?",
+    a: "Power banks up to 100Wh are allowed without operator approval. Greater than 100Wh but not exceeding 160Wh requires approval from the operator. Over 160Wh is not allowed in passenger baggage. Wh = mAh × 3.7 / 1000. 100Wh is about 27,000mAh at 3.7V. The Wh printed on the bank is what counts.",
+  },
+];
+
+export const ANC_COMMUTE_FAQS: GuideFaq[] = [
+  {
+    q: "Earbuds or noise-cancelling headphones for commuting?",
+    a: "Over-ear ANC wins on a train. Buds win on a walk. Train or plane, bag space: Soundcore Q20i over-ears. Walk, cycle, or you already wear a hat: Liberty 4 NC.",
+  },
+  {
+    q: "What are the advantages of ANC earbuds?",
+    a: "They pocket, and they work on a walk, a bike, or under a hat. Liberty 4 NC lists adaptive ANC 2.0, IPX4, six beamforming mics with an AI algorithm for calls, multipoint, and auto-play and pause on wear. Battery with ANC on is 8 hours, or 40 hours with the case.",
+  },
 ];
 
 export const CHRISTMAS_TECH_GIFT_FAQS: GuideFaq[] = [
@@ -622,12 +668,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "anc-headphones-vs-earbuds-commute",
-    title: "ANC headphones vs earbuds for the commute",
+    title: "Earbuds vs Over-Ear ANC Headphones for Commuting",
+    heading: "Earbuds vs Over-Ear ANC Headphones for Commuting",
     kicker: "Audio",
     description:
-      "Over-ear isolation or buds you can pocket? Al compares Soundcore Q20i hybrid ANC headphones and Liberty 4 NC earbuds for trains, bikes and offices.",
+      "Earbuds vs over-ear for commuting: over-ear ANC wins on a train, buds on a walk. Soundcore Q20i versus Liberty 4 NC. Amazon UK picks.",
     published: "2026-09-23",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
+    faqs: ANC_COMMUTE_FAQS,
     relatedSlugs: ["soundcore-q20i", "soundcore-liberty-4-nc"],
     affiliateSlug: "soundcore-q20i",
   },
@@ -644,13 +692,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "packing-power",
-    title: "What I'd pack for travel power",
+    title: "Best Cabin-Legal Power Banks UK (2026)",
     heading: "What I'd actually pack for travel power",
+    metaTitle: "Best Cabin-Legal Power Banks UK (2026) | Al's AI Drop Ship",
     kicker: "Power",
     description:
-      "Anker, UGREEN, Belkin, and a hotel-desk hub — plus the CAA cabin rule: power banks in hand luggage only, max two, under 100Wh. Tagged Amazon UK picks.",
+      "The INIU P62 20,000mAh 65W (about 74Wh) and the Anker 165W 25K are a legal pair under the CAA two-bank cap. Cabin only, under 100Wh.",
     published: "2026-09-23",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
     faqs: PACKING_POWER_FAQS,
     relatedSlugs: ["ugreen-65w-gan", "belkin-5000-magnetic-power-bank", "anker-7-in-1-usb-c-hub", "anker-maggo-10000-power-bank"],
     affiliateSlug: "ugreen-65w-gan",
@@ -663,7 +712,7 @@ export const guides: Guide[] = [
     description:
       "Honest Amazon UK travel-desk kit: 100W GaN, a fold-flat stand, a quiet mouse, high-watt leads, and a 16-inch USB-C portable monitor. Tagged links.",
     published: "2026-09-24",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
     itemList: {
       name: "Portable monitors compared for a travel desk",
       description:
@@ -739,7 +788,8 @@ export const guides: Guide[] = [
     description:
       "Yes. A power bank goes in hand luggage, not the hold. Under 100Wh is fine; 100–160Wh needs airline approval; over 160Wh is not allowed. Check your airline.",
     published: "2026-10-12",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
+    faqs: POWER_BANK_LUGGAGE_FAQS,
     relatedSlugs: ["belkin-5000-magnetic-power-bank", "anker-maggo-10000-power-bank", "anker-100w-gan-charger"],
     affiliateSlug: "anker-maggo-10000-power-bank",
   },
@@ -752,7 +802,7 @@ export const guides: Guide[] = [
     description:
       "Since March 2026 you can't recharge a power bank on board, and most UK airlines ban using one. Who allows it, where to stow it and what to do if it overheats.",
     published: "2026-10-26",
-    updated: "2026-11-26",
+    updated: "2026-12-06",
     faqs: ONBOARD_POWER_BANK_FAQS,
     relatedSlugs: ["anker-maggo-10000-power-bank", "anker-100w-gan-charger", "ugreen-65w-gan"],
     affiliateSlug: "anker-maggo-10000-power-bank",
@@ -764,8 +814,9 @@ export const guides: Guide[] = [
     metaTitle: "Christmas Tech Gifts on a UK Flight",
     kicker: "Power",
     description:
-      "Leave presents unwrapped for security. Power banks cabin only, max two per person. Devices in the hold fully off. From the CAA and gov.uk. Check your airline.",
+      "Flying from the UK at Christmas: leave gifts unwrapped. Power banks cabin only, max two. Hold devices fully off. CAA and gov.uk. Check your airline.",
     published: "2026-11-09",
+    updated: "2026-12-06",
     faqs: CHRISTMAS_TECH_GIFT_FAQS,
     relatedSlugs: ["anker-maggo-10000-power-bank", "belkin-5000-magnetic-power-bank", "anker-100w-gan-charger"],
     affiliateSlug: "anker-maggo-10000-power-bank",
@@ -779,7 +830,7 @@ export const guides: Guide[] = [
     description:
       "14 UK tech gifts under £50, re-checked on Amazon UK on 4 Dec 2026. Chargers, hubs, a webcam, power banks and Q20i. Prices are snapshots.",
     published: "2026-11-13",
-    updated: "2026-12-04",
+    updated: "2026-12-06",
     faqs: CHRISTMAS_UNDER_50_FAQS,
     itemList: {
       name: "Christmas tech gifts under £50, checked 4 Dec 2026",

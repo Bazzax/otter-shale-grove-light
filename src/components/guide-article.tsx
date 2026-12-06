@@ -14,6 +14,7 @@ import {
 import { formatProductPrice } from "@/lib/format";
 import {
   AIRLINE_POWER_BANK_ROWS,
+  ANC_COMMUTE_FAQS,
   CAA_BATTERY_CHECKLIST,
   CAA_CHRISTMAS_PACKING,
   CAA_FESTIVE_PACKING,
@@ -31,6 +32,7 @@ import {
   PACKING_POWER_FAQS,
   PORTABLE_MONITOR_FAQS,
   PORTABLE_MONITOR_SOURCES,
+  POWER_BANK_LUGGAGE_FAQS,
   type Guide,
 } from "@/lib/guides";
 
@@ -181,8 +183,11 @@ function AncBody() {
   return (
     <>
       <p>
-        Commutes punish gear. Bags, glasses, announcements, a bike helmet. Over-ear ANC wins on a
-        train. Buds win on a walk. Buying both is how you lose one of them.
+        Earbuds vs over-ear for commuting: over-ear ANC is the sit-down pick for a train or a
+        plane; buds win on a walk, a bike, or under a hat. The bay’s over-ear is the{" "}
+        <ShopLink slug="soundcore-q20i">Soundcore Q20i</ShopLink>; the bud is{" "}
+        <ShopLink slug="soundcore-liberty-4-nc">Liberty 4 NC</ShopLink>. Buying both is how you
+        lose one of them.
       </p>
       <h2>Over-ear, if you sit</h2>
       <p>
@@ -231,6 +236,26 @@ function AncBody() {
         Need Sony, Bose, or whatever your office already issued? That is what the affiliate search
         is for. Al may earn a cut. The bay stays short on purpose.
       </p>
+      <p>
+        If the commute includes a wall socket abroad,{" "}
+        <GuideLink slug="travel-power-adapter-uk">
+          how to pick a world adapter from a UK bag
+        </GuideLink>
+        . Q20i is also on the{" "}
+        <GuideLink slug="christmas-tech-gifts-under-50-uk">
+          Christmas tech gifts under £50
+        </GuideLink>{" "}
+        list.
+      </p>
+      <h2>Questions people type</h2>
+      <dl className="space-y-6">
+        {ANC_COMMUTE_FAQS.map((item) => (
+          <div key={item.q}>
+            <dt className="font-display text-xl font-medium tracking-tight text-ink">{item.q}</dt>
+            <dd className="mt-2 text-stone">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
     </>
   );
 }
@@ -737,6 +762,17 @@ function PackingPowerBody() {
           </div>
         ))}
       </dl>
+      <p>
+        Gifting a bank at Christmas:{" "}
+        <GuideLink slug="christmas-tech-gifts-under-50-uk">
+          Christmas tech gifts under £50
+        </GuideLink>
+        . If it has to fly,{" "}
+        <GuideLink slug="flying-christmas-tech-gifts-uk">
+          flying from the UK at Christmas with tech gifts
+        </GuideLink>
+        .
+      </p>
       <h2>The affiliate bit, once</h2>
       <p>
         Those buttons are tagged Amazon UK affiliate links. Al may earn a commission. Read the
@@ -941,6 +977,15 @@ function TravelDeskBody() {
       <p>
         That is a travel desk — not a gadget haul. If one of these earns a permanent slot, it will
         be because it removed friction, not because it looked clever in a reel.
+      </p>
+      <p>
+        Hotel calls are a different log: the{" "}
+        <ShopLink slug="logitech-c920s-webcam">Logitech C920S</ShopLink> is the bay’s 1080p webcam,
+        and{" "}
+        <GuideLink slug="webcam-for-video-calls">
+          how to pick a webcam that doesn't ruin the call
+        </GuideLink>{" "}
+        is the field note.
       </p>
       <h2>The affiliate bit, once</h2>
       <p>
@@ -1475,10 +1520,41 @@ function PowerBankLuggageBody() {
           .
         </li>
         <li>
+          Cabin pair worth naming first:{" "}
+          <GuideLink slug="packing-power">best cabin-legal power bank UK</GuideLink>.
+        </li>
+        <li>
+          Using it once you sit down:{" "}
+          <GuideLink slug="power-bank-on-plane-rules-uk">
+            can you use a power bank on a plane
+          </GuideLink>
+          .
+        </li>
+        <li>
           Still unsure:{" "}
           <AskAlLink q="power bank hand luggage UK">hail Al about cabin power banks</AskAlLink>.
         </li>
       </ul>
+      <p>
+        If the bank is a present, see{" "}
+        <GuideLink slug="christmas-tech-gifts-under-50-uk">
+          Christmas tech gifts under £50
+        </GuideLink>{" "}
+        and{" "}
+        <GuideLink slug="flying-christmas-tech-gifts-uk">
+          flying from the UK at Christmas with tech gifts
+        </GuideLink>
+        .
+      </p>
+      <h2>Questions people type</h2>
+      <dl className="space-y-6">
+        {POWER_BANK_LUGGAGE_FAQS.map((item) => (
+          <div key={item.q}>
+            <dt className="font-display text-xl font-medium tracking-tight text-ink">{item.q}</dt>
+            <dd className="mt-2 text-stone">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
       <h2>The affiliate bit, once</h2>
       <p>
         Those buttons are tagged Amazon UK affiliate links. Al may earn a commission. Read the
@@ -1644,7 +1720,7 @@ function PowerBankOnboardBody() {
         power bank — and not during taxi, take-off or landing. Nobody lets you recharge the bank.
         BA is silent on device charging, so treat it as no unless the crew say otherwise.
       </p>
-      <h3>easyJet</h3>
+      <h3 id="easyjet">easyJet</h3>
       <p>
         easyJet’s cited page is blunt: “Power banks are prohibited from use on easyJet.” That is
         use, not carriage. You can still take a bank in the cabin. You cannot run a phone from it
@@ -1653,14 +1729,14 @@ function PowerBankOnboardBody() {
         that carrier’s size line. Stowage is not named on the cited page. Rules checked 26 Oct
         2026.
       </p>
-      <h3>Ryanair</h3>
+      <h3 id="ryanair">Ryanair</h3>
       <p>
         Ryanair is the exception in this set. Device charging is allowed “except during taxi,
         take-off, and landing, or when instructed otherwise by the crew.” Recharging the bank
         itself is banned “at any time.” Two banks, max 100Wh, on you or in the under-seat bag,
         never overhead. Rules checked 26 Oct 2026.
       </p>
-      <h3>British Airways</h3>
+      <h3 id="ba">British Airways</h3>
       <p>
         BA’s page is silent on charging a device from a power bank. It does not allow it and it
         does not ban it. The CAA “should not” therefore applies: do not use the bank to charge a
@@ -1670,7 +1746,7 @@ function PowerBankOnboardBody() {
         personal electronic devices (PEDs), not power banks.” “Power banks must be stored either
         in the seat pocket or in a bag placed under the seat in front.” Rules checked 26 Oct 2026.
       </p>
-      <h3>Virgin Atlantic</h3>
+      <h3 id="virgin-atlantic">Virgin Atlantic</h3>
       <p>
         Virgin’s ban covers every size they list. On the ≤100Wh row (no approval needed): “Each
         person is limited to a maximum of 2 power banks … Spare Batteries/power banks must be
@@ -1679,7 +1755,7 @@ function PowerBankOnboardBody() {
         supply.” The 100–160Wh row (needs approval) repeats that sentence. Rules checked 26 Oct
         2026.
       </p>
-      <h3>Jet2</h3>
+      <h3 id="jet2">Jet2</h3>
       <p>
         Jet2’s restricted-items page: “power banks must: be carried in your hand luggage and when
         onboard, your hand luggage be placed under your seat, not be charged whilst onboard the
@@ -1689,7 +1765,7 @@ function PowerBankOnboardBody() {
         forbidden. A 26 Aug 2026 reminder repeats under the seat, not the overhead locker. Rules
         checked 26 Oct 2026.
       </p>
-      <h3>TUI</h3>
+      <h3 id="tui">TUI</h3>
       <p>
         This row cites a TUI Group PDF, not a tui.co.uk HTML page: “Items allowed on board TUI
         Airlines,” ED67 V2, May 2026. Section 20, Power Banks: “must not exceed 100 Wh … b)
@@ -1795,6 +1871,21 @@ function PowerBankOnboardBody() {
       <p>
         Cover the terminals. A pouch or the original packaging stops a short against keys or coins.
         The CAA’s 27 March rules also list taping over the terminals or a separate plastic bag.
+      </p>
+      <p>
+        Carry rules — two banks, printed Wh, cabin bag only — are also on{" "}
+        <GuideLink slug="power-bank-hand-luggage-uk">
+          can you take a power bank on a plane
+        </GuideLink>
+        . If the bank is a Christmas gift, see{" "}
+        <GuideLink slug="christmas-tech-gifts-under-50-uk">
+          Christmas tech gifts under £50
+        </GuideLink>{" "}
+        and{" "}
+        <GuideLink slug="flying-christmas-tech-gifts-uk">
+          flying from the UK at Christmas with tech gifts
+        </GuideLink>
+        .
       </p>
       <h2>Questions people type</h2>
       <dl className="space-y-6">
@@ -2307,7 +2398,11 @@ function ChristmasUnder50Body() {
         Full HD 1080p/30fps, with a built-in privacy shutter, dual stereo mics and autofocus.
         Black. It is a webcam, not a cover or clip. A gift for video calls home over Christmas,
         or for working remotely when the laptop cam is not enough. Brand: Logitech. £37.99 (RRP
-        £84.99), as checked 4 Dec 2026, in stock, sold by Amazon.
+        £84.99), as checked 4 Dec 2026, in stock, sold by Amazon. Field notes:{" "}
+        <GuideLink slug="webcam-for-video-calls">
+          how to pick a webcam that doesn't ruin the call
+        </GuideLink>
+        .
       </p>
       <AmazonPick asin={AMAZON_PICK_ASINS.callLatch} />
       <h3>Soundcore Anker Q20i hybrid ANC foldable headphones</h3>
