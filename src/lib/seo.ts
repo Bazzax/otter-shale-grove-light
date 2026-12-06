@@ -223,8 +223,21 @@ function listItemUrl(item: { path?: string; url?: string }) {
   return undefined;
 }
 
-/** First sterling figure already shown on the page. Do not invent a price. */
+/**
+ * Public sterling figure already shown on the page. Prime member prices are
+ * not an unrestricted Offer: use the accompanying "standard" figure, or omit
+ * the price when that public figure is not on the page.
+ */
 export function listItemPrice(description: string): string | undefined {
+  const primeWithStandard = description.match(
+    /£(\d+(?:\.\d{1,2})?)\s+Prime member price\s+\(standard £(\d+(?:\.\d{1,2})?)/i,
+  );
+  if (primeWithStandard) {
+    return Number(primeWithStandard[2]).toFixed(2);
+  }
+  if (/Prime member price/i.test(description)) {
+    return undefined;
+  }
   const match = description.match(/£(\d+(?:\.\d{1,2})?)/);
   if (!match) return undefined;
   return Number(match[1]).toFixed(2);

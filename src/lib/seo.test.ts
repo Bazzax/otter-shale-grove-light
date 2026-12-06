@@ -285,13 +285,24 @@ describe("itemListJsonLd", () => {
     const z1fc = jsonLd.itemListElement[1] as {
       item: { offers: { price: string; priceCurrency: string } };
     };
-    assert.equal(z1fc.item.offers.price, "99.99");
+    assert.equal(z1fc.item.offers.price, "129.99");
     assert.equal(z1fc.item.offers.priceCurrency, "GBP");
   });
 
-  it("reads the first sterling figure already shown in the description", () => {
+  it("reads the public sterling figure already shown in the description", () => {
     assert.equal(listItemPrice("£37.99 (RRP £84.99), in stock"), "37.99");
     assert.equal(listItemPrice("Check price on Amazon — no new buy box"), undefined);
+    assert.equal(
+      listItemPrice(
+        "16.1-inch FHD portable monitor. £99.99 Prime member price (standard £129.99), as checked 4 Dec 2026.",
+      ),
+      "129.99",
+    );
+    assert.equal(
+      listItemPrice("£52.24 Prime member price (standard £74.99, list £79.99), AnkerDirect UK"),
+      "74.99",
+    );
+    assert.equal(listItemPrice("£44.99 Prime member price, as checked 4 Dec 2026."), undefined);
   });
 });
 
