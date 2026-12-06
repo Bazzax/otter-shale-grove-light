@@ -136,13 +136,16 @@ describe("query-targeted guides", () => {
 
 describe("4 Dec 2026 guide restamps", () => {
   it("stamps A1 vs Z1FC on the portable-monitor guide without a shop slug", () => {
-    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-12-04"/);
+    assert.match(guidesSource, /slug: "portable-monitor-laptop-second-screen"[\s\S]*?updated: "2026-12-06"/);
     assert.match(guidesSource, /Z1FC or A1 for a second screen on trains and hotel desks\?/);
     assert.match(guidesSource, /affiliateProduct\("B0BNL225SQ"\)/);
     assert.match(guidesSource, /affiliateProduct\("B0CJCBQYDY"\)/);
     assert.match(powerBankBody, /Z1FC or A1: which ARZOPA to pack\?/);
     assert.match(powerBankBody, /£89\.99 Prime member price \(standard £99\.99\)/);
-    assert.match(powerBankBody, /£99\.99 Prime member price \(standard £129\.99\)/);
+    assert.match(powerBankBody, /£119\.99 on Amazon UK on 6 Dec 2026/);
+    assert.match(guidesSource, /£119\.99 on 6 Dec 2026/);
+    assert.doesNotMatch(powerBankBody, /standard £129\.99/);
+    assert.doesNotMatch(guidesSource, /standard £129\.99/);
     assert.match(powerBankBody, /asin="B0BNL225SQ"/);
     assert.doesNotMatch(powerBankBody, /Both were £99\.99/);
     assert.doesNotMatch(powerBankBody, /£66\.49/);
@@ -265,7 +268,7 @@ describe("itemListJsonLd", () => {
         {
           name: "ARZOPA Z1FC",
           description:
-            "16.1-inch FHD portable monitor. £99.99 Prime member price (standard £129.99), as checked 4 Dec 2026.",
+            "16.1-inch FHD portable monitor. £119.99, as checked 6 Dec 2026.",
           path: "/shop/arzopa-z1fc-portable-monitor",
           brand: "ARZOPA",
         },
@@ -285,12 +288,39 @@ describe("itemListJsonLd", () => {
     const z1fc = jsonLd.itemListElement[1] as {
       item: { offers: { price: string; priceCurrency: string } };
     };
-    assert.equal(z1fc.item.offers.price, "99.99");
+    assert.equal(z1fc.item.offers.price, "119.99");
+    assert.equal(z1fc.item.offers.priceCurrency, "GBP");
+  });
+
+  it("reads 119.99 from the live ARZOPA travel-desk ItemList description", () => {
+    const match = guidesSource.match(
+      /name: "ARZOPA Z1FC",\s*description:\s*"([^"]*£119\.99[^"]*)"/,
+    );
+    assert.ok(match?.[1]);
+    assert.equal(listItemPrice(match[1]), "119.99");
+    const jsonLd = itemListJsonLd({
+      name: "Portable monitors compared for a travel desk",
+      path: "/guides/travel-desk",
+      items: [
+        {
+          name: "ARZOPA Z1FC",
+          description: match[1],
+          path: "/shop/arzopa-z1fc-portable-monitor",
+          brand: "ARZOPA",
+        },
+      ],
+    });
+    const z1fc = jsonLd.itemListElement[0] as {
+      item: { name: string; offers: { price: string; priceCurrency: string } };
+    };
+    assert.equal(z1fc.item.name, "ARZOPA Z1FC");
+    assert.equal(z1fc.item.offers.price, "119.99");
     assert.equal(z1fc.item.offers.priceCurrency, "GBP");
   });
 
   it("reads the first sterling figure already shown in the description", () => {
     assert.equal(listItemPrice("£37.99 (RRP £84.99), in stock"), "37.99");
+    assert.equal(listItemPrice("£119.99, as checked 6 Dec 2026."), "119.99");
     assert.equal(listItemPrice("Check price on Amazon — no new buy box"), undefined);
   });
 });

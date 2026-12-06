@@ -2694,10 +2694,10 @@ function PortableMonitorBody() {
       <p>
         The A1 is the lighter 15.6-inch 60Hz bag panel. The Z1FC is the larger, 144Hz
         16.1-inch pick already in the bay. On 4 Dec 2026 the A1 was £89.99 Prime member price
-        (standard £99.99) and the Z1FC was £99.99 Prime member price (standard £129.99), so Prime
-        members pay less for the A1. If you want one extra window that packs and you already
-        like 144Hz, stay with the Z1FC. If weight or the lower Prime price matters more than
-        refresh rate, the A1 is the one those answers are talking about.
+        (standard £99.99). On 6 Dec 2026 the Z1FC was £119.99, so the A1 is cheaper. If you want
+        one extra window that packs and you already like 144Hz, stay with the Z1FC. If weight or
+        the lower Prime price matters more than refresh rate, the A1 is the one those answers
+        are talking about.
       </p>
       <p>
         {/* Keep the approved A1 ASIN; Amazon also showed variant B0FFN32ZRZ in product information. */}
@@ -2713,9 +2713,8 @@ function PortableMonitorBody() {
       <p>
         <AmazonText asin={AMAZON_PICK_ASINS.secondWindow16}>ARZOPA Z1FC</AmazonText> (Amazon UK,
         ASIN B0CJCBQYDY): 16.1-inch matte, 1920×1080, 16:9, 144Hz, 106% sRGB, two USB-C ports plus
-        Mini HDMI, dual speakers. £99.99 Prime member price (standard £129.99) on Amazon UK on 4
-        Dec 2026, in stock, ARZOPA Official Store, matching the card already on this page. Amazon's
-        live checkout may differ.
+        Mini HDMI, dual speakers. £119.99 on Amazon UK on 6 Dec 2026, in stock, ARZOPA Official
+        Store, matching the card already on this page. Amazon's live checkout may differ.
       </p>
       <p>
         If an answer just says “ARZOPA” and links a 15.6-inch 60Hz screen, that is the A1, not the
