@@ -99,6 +99,9 @@ function GuidePage() {
               <AffiliateLink
                 href={affiliate.affiliateUrl}
                 label={affiliate.affiliateLabel}
+                placement="guide-card"
+                asin={affiliate.asin}
+                product={affiliate.slug}
                 className="mt-4 w-full sm:w-auto"
               />
             </div>
@@ -109,7 +112,7 @@ function GuidePage() {
           <p className="text-xs font-medium tracking-widest text-dust uppercase">In the bay</p>
           <div className="mt-4 grid gap-5">
             {related.map((product) => (
-              <ProductCard key={product.slug} product={product} />
+              <ProductCard key={product.slug} product={product} affiliatePlacement="guide-image" />
             ))}
           </div>
         </aside>

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { AffiliateLink } from "@/components/affiliate-link";
+import { AmazonOutboundLink } from "@/components/amazon-outbound-link";
 import { AmazonImageCredit, ProductImage } from "@/components/product-image";
 import {
   AMAZON_PICK_ASINS,
@@ -60,6 +61,7 @@ function AmazonPick({ asin }: { asin: string }) {
           <ProductImage
             product={product}
             alt={`${product.name} — ${product.tagline}`}
+            affiliatePlacement="guide-image"
             className="aspect-square w-full rounded-lg outline outline-1 -outline-offset-1 outline-ink/10"
           />
         </div>
@@ -77,7 +79,14 @@ function AmazonPick({ asin }: { asin: string }) {
           </span>
         ) : null}
         {buyUrl ? (
-          <AffiliateLink href={buyUrl} label="Amazon UK" className="mt-1 w-full sm:mt-0 sm:w-auto" />
+          <AffiliateLink
+            href={buyUrl}
+            label="Amazon UK"
+            placement="guide-card"
+            asin={asin}
+            product={product?.slug}
+            className="mt-1 w-full sm:mt-0 sm:w-auto"
+          />
         ) : null}
       </p>
       {amazonImage ? <AmazonImageCredit /> : null}
@@ -91,14 +100,16 @@ function AmazonText({ asin, children }: { asin: string; children: ReactNode }) {
     return <span>{children}</span>;
   }
   return (
-    <a
+    <AmazonOutboundLink
       href={affiliateProduct(asin)}
-      target="_blank"
+      placement="guide-inline"
+      asin={asin}
+      product={product?.slug ?? product?.name}
       rel="noopener noreferrer nofollow sponsored"
       className="text-clay hover:text-clay-dark"
     >
       {children}
-    </a>
+    </AmazonOutboundLink>
   );
 }
 
@@ -2640,25 +2651,29 @@ function PortableMonitorBody() {
         </li>
         <li>
           Amazon UK listing (item weight 0.78 kg):{" "}
-          <a
+          <AmazonOutboundLink
             href={PORTABLE_MONITOR_SOURCES.amazonUk}
-            target="_blank"
+            placement="guide-source"
+            asin="B0CJCBQYDY"
+            product="arzopa-z1fc-portable-monitor"
             rel="noopener noreferrer nofollow sponsored"
             className="text-clay hover:text-clay-dark"
           >
             amazon.co.uk/dp/B0CJCBQYDY
-          </a>
+          </AmazonOutboundLink>
         </li>
         <li>
           Amazon UK ARZOPA A1 Grey (ASIN B0BNL225SQ), checked 4 Dec 2026:{" "}
-          <a
+          <AmazonOutboundLink
             href={PORTABLE_MONITOR_SOURCES.a1Amazon}
-            target="_blank"
+            placement="guide-source"
+            asin="B0BNL225SQ"
+            product="ARZOPA A1 Grey"
             rel="noopener noreferrer nofollow sponsored"
             className="text-clay hover:text-clay-dark"
           >
             amazon.co.uk/dp/B0BNL225SQ
-          </a>
+          </AmazonOutboundLink>
         </li>
         <li>
           MSI PRO MP161 E2U specification:{" "}
@@ -2918,6 +2933,7 @@ function BlackFridayTable({ rows }: { rows: BlackFridayRow[] }) {
                       <ProductImage
                         product={product}
                         alt={`${product.name} — ${product.tagline}`}
+                        affiliatePlacement="guide-image"
                         className="size-14 shrink-0 rounded-lg bg-cream outline outline-1 -outline-offset-1 outline-ink/10"
                       />
                     ) : null}
