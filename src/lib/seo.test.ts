@@ -9,6 +9,8 @@ import {
   TITLE_MAX,
   clipMetaDescription,
   documentTitle,
+  itemListJsonLd,
+  listItemPrice,
   pageHead,
   productJsonLd,
   robotsForQueryParams,
@@ -110,6 +112,26 @@ describe("query-targeted guides", () => {
     assert.match(powerBankBody, /A portable\s+monitor for laptop work/);
     assert.match(powerBankBody, /ARZOPA\s+portable monitor: the ARZOPA Z1FC/);
   });
+
+  it("adds hand-luggage FAQ copy and a packing-power cabin-legal link", () => {
+    assert.match(guidesSource, /Can you take a power bank in hand luggage\?/);
+    assert.match(guidesSource, /Can I bring a battery bank in a carry-on\?/);
+    assert.match(guidesSource, /Can you bring a portable charger on a plane\?/);
+    assert.match(guidesSource, /What is the maximum size power bank for a plane\?/);
+    assert.match(powerBankBody, /best cabin-legal power bank UK/);
+    assert.match(powerBankBody, /POWER_BANK_LUGGAGE_FAQS/);
+  });
+
+  it("adds airline FAQ entries and on-page anchors for BA, Ryanair, Jet2 and Virgin", () => {
+    assert.match(guidesSource, /Can I use a power bank on British Airways\?/);
+    assert.match(guidesSource, /Can I use a power bank on Ryanair\?/);
+    assert.match(guidesSource, /Can I use a power bank on Jet2\?/);
+    assert.match(guidesSource, /Can I use a power bank on Virgin Atlantic\?/);
+    assert.match(powerBankBody, /id="ba"/);
+    assert.match(powerBankBody, /id="ryanair"/);
+    assert.match(powerBankBody, /id="jet2"/);
+    assert.match(powerBankBody, /id="virgin-atlantic"/);
+  });
 });
 
 describe("4 Dec 2026 guide restamps", () => {
@@ -130,7 +152,7 @@ describe("4 Dec 2026 guide restamps", () => {
   });
 
   it("names P62 and A1695 together with the CAA two-bank rule on packing-power", () => {
-    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-12-04"/);
+    assert.match(guidesSource, /slug: "packing-power"[\s\S]*?updated: "2026-12-06"/);
     assert.match(powerBankBody, /two cabin-legal banks worth naming first/);
     assert.match(powerBankBody, /£46\.99, in stock on Amazon UK on 4 Dec 2026/);
     assert.match(powerBankBody, /£74\.99, list price £89\.98, in stock, price checked 2\s+Dec 2026/);
@@ -162,6 +184,145 @@ function readVercelConfig() {
     }>;
   };
 }
+
+describe("query-targeted titles and descriptions", () => {
+  it("keeps the ANC commute title at or under 60 characters", () => {
+    assert.match(guidesSource, /title: "Earbuds vs Over-Ear ANC Headphones for Commuting"/);
+    assert.match(guidesSource, /heading: "Earbuds vs Over-Ear ANC Headphones for Commuting"/);
+    const title = documentTitle("Earbuds vs Over-Ear ANC Headphones for Commuting");
+    assert.ok(title.length <= TITLE_MAX, title);
+    assert.match(guidesSource, /earbuds vs over-ear for commuting/i);
+    const description = guidesSource.match(
+      /slug: "anc-headphones-vs-earbuds-commute"[\s\S]*?description:\s*"([^"]+)"/,
+    )?.[1];
+    assert.ok(description);
+    assert.ok(description.length <= META_DESCRIPTION_MAX, description);
+  });
+
+  it("brands the packing-power title at or under 60 characters", () => {
+    assert.match(guidesSource, /heading: "What I'd actually pack for travel power"/);
+    const title = documentTitle("Best Cabin-Legal Power Banks UK (2026) | Al's AI Drop Ship");
+    assert.equal(title, "Best Cabin-Legal Power Banks UK (2026) | Al's AI Drop Ship");
+    assert.ok(title.length <= TITLE_MAX);
+    assert.match(guidesSource, /INIU P62 20,000mAh 65W \(about 74Wh\)/);
+    assert.match(guidesSource, /Anker 165W 25K/);
+    assert.match(guidesSource, /two-bank cap/);
+    const description = guidesSource.match(
+      /slug: "packing-power"[\s\S]*?description:\s*"([^"]+)"/,
+    )?.[1];
+    assert.ok(description);
+    assert.ok(description.length <= META_DESCRIPTION_MAX, description);
+  });
+
+  it("keeps the flying-christmas description at or under 160 characters", () => {
+    const match = guidesSource.match(
+      /slug: "flying-christmas-tech-gifts-uk"[\s\S]*?description:\s*"([^"]+)"/,
+    );
+    assert.ok(match?.[1]);
+    assert.ok(match[1].length <= META_DESCRIPTION_MAX, match[1]);
+  });
+});
+
+describe("itemListJsonLd", () => {
+  it("adds GBP offers from the first sterling figure on priced items", () => {
+    const jsonLd = itemListJsonLd({
+      name: "Christmas tech gifts under £50",
+      path: "/guides/christmas-tech-gifts-under-50-uk",
+      items: [
+        {
+          name: "Logitech C920S HD Pro Webcam",
+          description:
+            "Full HD 1080p/30fps webcam. £37.99 (RRP £84.99), in stock, sold by Amazon, as checked 4 Dec 2026.",
+          path: "/shop/logitech-c920s-webcam",
+          brand: "Logitech",
+        },
+      ],
+    });
+    const entry = jsonLd.itemListElement[0] as {
+      item: {
+        "@type": string;
+        offers: { price: string; priceCurrency: string; url: string; availability?: string };
+      };
+    };
+    assert.equal(entry.item["@type"], "Product");
+    assert.equal(entry.item.offers.price, "37.99");
+    assert.equal(entry.item.offers.priceCurrency, "GBP");
+    assert.equal(entry.item.offers.url, "https://alsaidropship.com/shop/logitech-c920s-webcam");
+    assert.equal(entry.item.offers.availability, undefined);
+  });
+
+  it("emits a plain ListItem with name and url when no price is shown", () => {
+    const jsonLd = itemListJsonLd({
+      name: "Portable monitors compared for a travel desk",
+      path: "/guides/travel-desk",
+      items: [
+        {
+          name: "ViewSonic TD1656-2K",
+          description: "16-inch WQXGA portable touch monitor. Official net weight 0.8 kg.",
+          url: "https://www.viewsonic.com/global/products/lcd/TD1656-2K",
+          brand: "ViewSonic",
+        },
+        {
+          name: "ARZOPA Z1FC",
+          description:
+            "16.1-inch FHD portable monitor. £99.99 Prime member price (standard £129.99), as checked 4 Dec 2026.",
+          path: "/shop/arzopa-z1fc-portable-monitor",
+          brand: "ARZOPA",
+        },
+      ],
+    });
+    const viewsonic = jsonLd.itemListElement[0] as {
+      "@type": string;
+      name: string;
+      url: string;
+      item?: unknown;
+    };
+    assert.equal(viewsonic["@type"], "ListItem");
+    assert.equal(viewsonic.name, "ViewSonic TD1656-2K");
+    assert.equal(viewsonic.url, "https://www.viewsonic.com/global/products/lcd/TD1656-2K");
+    assert.equal(viewsonic.item, undefined);
+
+    const z1fc = jsonLd.itemListElement[1] as {
+      item: { offers: { price: string; priceCurrency: string } };
+    };
+    assert.equal(z1fc.item.offers.price, "99.99");
+    assert.equal(z1fc.item.offers.priceCurrency, "GBP");
+  });
+
+  it("reads the first sterling figure already shown in the description", () => {
+    assert.equal(listItemPrice("£37.99 (RRP £84.99), in stock"), "37.99");
+    assert.equal(listItemPrice("Check price on Amazon — no new buy box"), undefined);
+  });
+});
+
+describe("sitemap lastmod matches dateModified", () => {
+  const sitemap = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
+
+  it("stamps lastmod to the guide updated date for every edited log", () => {
+    for (const slug of [
+      "anc-headphones-vs-earbuds-commute",
+      "packing-power",
+      "travel-desk",
+      "power-bank-hand-luggage-uk",
+      "power-bank-on-plane-rules-uk",
+      "flying-christmas-tech-gifts-uk",
+      "christmas-tech-gifts-under-50-uk",
+    ]) {
+      const block = guidesSource.slice(guidesSource.indexOf(`slug: "${slug}"`));
+      const updated = block.match(/updated: "(\d{4}-\d{2}-\d{2})"/)?.[1];
+      const published = block.match(/published: "(\d{4}-\d{2}-\d{2})"/)?.[1];
+      const modified = updated ?? published;
+      assert.ok(modified, slug);
+      assert.match(
+        sitemap,
+        new RegExp(
+          `<loc>https://alsaidropship.com/guides/${slug}</loc><lastmod>${modified}</lastmod>`,
+        ),
+        slug,
+      );
+    }
+  });
+});
 
 describe("productJsonLd", () => {
   it("emits Offer price, GBP currency, and availability for ugreen-65w-gan", () => {

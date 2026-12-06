@@ -6,6 +6,7 @@ import {
   isChristmasThemeActive,
 } from "@/components/christmas";
 import { CityTicker } from "@/components/city-ticker";
+import { ChristmasGiftsLinks } from "@/components/christmas-gifts-links";
 import { GuideCard } from "@/components/guide-card";
 import { JsonLd } from "@/components/json-ld";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -179,6 +180,10 @@ function Home() {
             <ProductCard key={product.slug} product={product} />
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <ChristmasGiftsLinks />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">

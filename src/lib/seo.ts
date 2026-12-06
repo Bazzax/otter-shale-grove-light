@@ -217,6 +217,19 @@ export function articleJsonLd(article: {
   };
 }
 
+function listItemUrl(item: { path?: string; url?: string }) {
+  if (item.path) return `${SITE_ORIGIN}${item.path}`;
+  if (item.url) return item.url;
+  return undefined;
+}
+
+/** First sterling figure already shown on the page. Do not invent a price. */
+export function listItemPrice(description: string): string | undefined {
+  const match = description.match(/£(\d+(?:\.\d{1,2})?)/);
+  if (!match) return undefined;
+  return Number(match[1]).toFixed(2);
+}
+
 export function itemListJsonLd(list: {
   name: string;
   description?: string;
@@ -237,22 +250,36 @@ export function itemListJsonLd(list: {
     ...(list.description ? { description: list.description } : {}),
     ...(list.path ? { url: `${SITE_ORIGIN}${list.path}` } : {}),
     numberOfItems: list.items.length,
-    itemListElement: list.items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "Product",
+    itemListElement: list.items.map((item, index) => {
+      const url = listItemUrl(item);
+      const price = listItemPrice(item.description);
+      if (price && url) {
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Product",
+            name: item.name,
+            description: item.description,
+            url,
+            ...(item.image ? { image: absoluteImageUrl(item.image) } : {}),
+            ...(item.brand ? { brand: { "@type": "Brand", name: item.brand } } : {}),
+            offers: {
+              "@type": "Offer",
+              price,
+              priceCurrency: PRICE_CURRENCY,
+              url,
+            },
+          },
+        };
+      }
+      return {
+        "@type": "ListItem",
+        position: index + 1,
         name: item.name,
-        description: item.description,
-        ...(item.path
-          ? { url: `${SITE_ORIGIN}${item.path}` }
-          : item.url
-            ? { url: item.url }
-            : {}),
-        ...(item.image ? { image: absoluteImageUrl(item.image) } : {}),
-        ...(item.brand ? { brand: { "@type": "Brand", name: item.brand } } : {}),
-      },
-    })),
+        ...(url ? { url } : {}),
+      };
+    }),
   };
 }
 

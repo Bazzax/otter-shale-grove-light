@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChristmasGiftsLinks } from "@/components/christmas-gifts-links";
 import { GuideCard } from "@/components/guide-card";
 import { JsonLd } from "@/components/json-ld";
 import { guides } from "@/lib/guides";
@@ -36,6 +37,9 @@ function GuidesIndex() {
         </Link>{" "}
         if you only want the rules.
       </p>
+      <div className="mt-10">
+        <ChristmasGiftsLinks headingLevel="h2" />
+      </div>
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         {guides.map((guide) => (
           <GuideCard key={guide.slug} guide={guide} />
